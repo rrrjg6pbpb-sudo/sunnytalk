@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>SunnyTalk 阳光口语 — 日常英语口语练习</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,9 +29,17 @@
       margin: 0;
       padding: 0;
       height: 100%;
+      height: 100dvh;
+      overflow: hidden;
       background-color: #FEFCE8;
       color: var(--text-main);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .safe-top {
+      padding-top: max(0.65rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
     }
 
     /* Hide scrollbar cleanly for scenario tabs */
@@ -167,10 +175,10 @@
 </head>
 <body class="flex justify-center items-stretch h-full">
   <!-- Main App Frame (mobile-app feel centered on desktop, full width on narrow screens) -->
-  <div class="relative flex flex-col w-full max-w-2xl h-full bg-[#FFFDF5] shadow-[0_0_50px_rgba(202,138,4,0.12)] sm:border-x sm:border-yellow-200/70 overflow-hidden">
+  <div class="relative flex flex-col w-full max-w-2xl h-[100dvh] bg-[#FFFDF5] shadow-[0_0_50px_rgba(202,138,4,0.12)] sm:border-x sm:border-yellow-200/70 overflow-hidden">
 
     <!-- Header -->
-    <header class="shrink-0 bg-white/95 backdrop-blur border-b border-yellow-200/80 px-4 pt-3 pb-2.5 z-20">
+    <header class="shrink-0 bg-white/95 backdrop-blur border-b border-yellow-200/80 px-3 sm:px-4 safe-top pb-2.5 z-20">
       <div class="flex items-center justify-between gap-2">
         <!-- Brand -->
         <div class="flex items-center gap-2.5 min-w-0">
@@ -189,14 +197,23 @@
           </div>
           <div class="min-w-0">
             <h1 class="text-base font-extrabold tracking-tight text-gray-900 leading-tight truncate">SunnyTalk 阳光口语</h1>
-            <p class="text-[11px] font-medium text-yellow-800/80 leading-tight truncate">不会说时直接讲中文，秒变地道英语</p>
+            <p class="text-[10px] sm:text-[11px] font-medium text-yellow-800/80 leading-tight truncate hidden min-[390px]:block">不会说时直接讲中文，秒变地道英语</p>
           </div>
         </div>
 
         <!-- Actions -->
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <button id="btn-new-chat" type="button" title="开启全新对话"
+            class="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border border-yellow-300 bg-yellow-400 hover:bg-yellow-500 text-yellow-950 shadow-sm transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span class="whitespace-nowrap">新建对话</span>
+          </button>
+
           <button id="btn-auto-tts" type="button" title="自动朗读对方回复"
-            class="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-yellow-50 text-yellow-900 border-yellow-300 hover:bg-yellow-100">
+            class="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer bg-yellow-50 text-yellow-900 border-yellow-300 hover:bg-yellow-100">
             <svg id="icon-tts-on" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -215,7 +232,7 @@
             <svg class="w-3.5 h-3.5 text-yellow-500 fill-yellow-400" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
             </svg>
-            <span>生词本</span>
+            <span class="hidden sm:inline">生词本</span>
             <span id="saved-count" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-yellow-400 text-yellow-950 text-[10px] font-bold">0</span>
           </button>
         </div>
@@ -278,12 +295,12 @@
     </div>
 
     <!-- Bottom Centered Recording Dock -->
-    <footer class="shrink-0 bg-white border-t border-yellow-200/80 px-4 pt-3 pb-4 z-20 shadow-[0_-8px_30px_rgba(202,138,4,0.06)]">
+    <footer class="shrink-0 bg-white border-t border-yellow-200/80 px-3 sm:px-4 pt-2.5 safe-bottom z-20 shadow-[0_-8px_30px_rgba(202,138,4,0.06)]">
       <div class="flex items-center justify-between gap-2 max-w-md mx-auto">
 
         <!-- Left: Recognition Language Mode Toggle (EN vs 中文帮译) -->
         <button id="btn-lang-mode" type="button"
-          class="flex flex-col items-center justify-center w-[76px] py-1.5 rounded-2xl border border-yellow-200 bg-yellow-50/80 hover:bg-yellow-100 transition cursor-pointer shrink-0"
+          class="flex flex-col items-center justify-center w-[72px] sm:w-[80px] py-1.5 rounded-2xl border border-yellow-200 bg-yellow-50/80 hover:bg-yellow-100 transition cursor-pointer shrink-0"
           title="切换语音识别语言">
           <span id="lang-mode-icon" class="text-sm font-extrabold text-yellow-900 leading-none">EN / 中</span>
           <span id="lang-mode-label" class="text-[10px] font-semibold text-yellow-800/80 mt-1">当前: 英语</span>
@@ -317,7 +334,7 @@
 
         <!-- Right: Keyboard / Quick Input Toggle -->
         <button id="btn-toggle-kb" type="button"
-          class="flex flex-col items-center justify-center w-[76px] py-1.5 rounded-2xl border border-gray-200 bg-white hover:border-yellow-300 hover:bg-yellow-50 transition cursor-pointer shrink-0"
+          class="flex flex-col items-center justify-center w-[72px] sm:w-[80px] py-1.5 rounded-2xl border border-gray-200 bg-white hover:border-yellow-300 hover:bg-yellow-50 transition cursor-pointer shrink-0"
           title="切换打字输入">
           <svg class="w-4 h-4 text-gray-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect width="20" height="14" x="2" y="5" rx="2"></rect>
@@ -606,6 +623,7 @@
       const elSavedList = document.getElementById('saved-list');
       const elSavedCount = document.getElementById('saved-count');
       const elBtnClearChat = document.getElementById('btn-clear-chat');
+      const elBtnNewChat = document.getElementById('btn-new-chat');
       const elToast = document.getElementById('toast');
       const elDictBackdrop = document.getElementById('dict-backdrop');
       const elDictCard = document.getElementById('dict-card');
@@ -827,32 +845,166 @@
         return scenario.defaults[idx];
       }
 
-      // ---------- Gentle English Coaching Tip ----------
+      // ---------- Grammar & American Spoken English Coach ----------
+      const ENGLISH_COACH_RULES = [
+        {
+          pattern: /^(i am fine|i'm fine|fine thank you|i'm fine thank you)[.!]*$/i,
+          tag: '美式口语优化',
+          reason: '“I am fine” 偏教科书，且美国日常对话中常显得有点生硬或敷衍。',
+          better: "I'm doing pretty well, thanks! How about you?"
+        },
+        {
+          pattern: /\bvery like\b/i,
+          tag: '语法纠正',
+          reason: 'very 不能直接修饰动词 like，表达“很喜欢”要用 really like 或 love。',
+          replace: (t) => t.replace(/\bvery like\b/ig, 'really like')
+        },
+        {
+          pattern: /\b(i|we|they|you)\s+very\s+(tired|busy|happy|good|hungry|excited|sleepy|angry|sad)\b/i,
+          tag: '语法纠正',
+          reason: '英语形容词前缺少 be 动词（am/are），不能直接说 “I very tired”。',
+          replace: (t) => t.replace(/\b(i)\s+very\s+/ig, "I'm really ").replace(/\b(we|they|you)\s+very\s+/ig, "$1're really ")
+        },
+        {
+          pattern: /\bi am agree\b|\bi'm agree\b/i,
+          tag: '语法纠正',
+          reason: 'agree 本身已经是动词，前面不需要再加 am（直接说 I agree 或 I totally agree）。',
+          replace: (t) => t.replace(/\b(i am|i'm)\s+agree\b/ig, 'I totally agree')
+        },
+        {
+          pattern: /\bopen the (light|lights|tv|air conditioner|ac|fan)\b/i,
+          tag: '美式口语优化',
+          reason: '英语中开关电器和灯要用 turn on / turn off，而不是 open / close。',
+          replace: (t) => t.replace(/\bopen the\b/ig, 'turn on the')
+        },
+        {
+          pattern: /\bclose the (light|lights|tv|air conditioner|ac|fan)\b/i,
+          tag: '美式口语优化',
+          reason: '关闭电器和灯要用 turn off，不用 close。',
+          replace: (t) => t.replace(/\bclose the\b/ig, 'turn off the')
+        },
+        {
+          pattern: /\bmore better\b/i,
+          tag: '语法纠正',
+          reason: 'better 已经是不规则比较级，前面不能再叠加 more；想加强语气可以说 much better。',
+          replace: (t) => t.replace(/\bmore better\b/ig, 'much better')
+        },
+        {
+          pattern: /\breturn back\b|\brepeat again\b/i,
+          tag: '语义重复',
+          reason: 'return 已有“回来”的意思，repeat 已有“再说一遍”的意思，加 back / again 显得重复。',
+          replace: (t) => t.replace(/\breturn back\b/ig, 'head back').replace(/\brepeat again\b/ig, 'say that again')
+        },
+        {
+          pattern: /\blisten music\b/i,
+          tag: '语法纠正',
+          reason: 'listen 是不及物动词，后面接宾语时必须加介词 to（listen to music）。',
+          replace: (t) => t.replace(/\blisten music\b/ig, 'listen to music')
+        },
+        {
+          pattern: /\bgo to home\b/i,
+          tag: '语法纠正',
+          reason: '这里的 home 是副词，前面不需要加 to，直接说 go home 或 head home 更地道。',
+          replace: (t) => t.replace(/\bgo to home\b/ig, 'head home')
+        },
+        {
+          pattern: /\bby foot\b/i,
+          tag: '美式口语优化',
+          reason: '表达“走路去”常用 on foot，或者更美式的说法 walk there。',
+          replace: (t) => t.replace(/\bby foot\b/ig, 'on foot')
+        },
+        {
+          pattern: /\beat medicine\b/i,
+          tag: '美式口语优化',
+          reason: '英文里“吃药”固定搭配是 take medicine，不是 eat medicine。',
+          replace: (t) => t.replace(/\beat medicine\b/ig, 'take some medicine')
+        },
+        {
+          pattern: /\bplay (my |the )?phone\b/i,
+          tag: '美式口语优化',
+          reason: '美国人不常说 play phone，“刷手机”地道表达是 scroll on my phone 或 be on my phone。',
+          replace: (t) => t.replace(/\bplay (my |the )?phone\b/ig, 'scroll on my phone')
+        },
+        {
+          pattern: /\b(he|she)\s+(go|have|like|want|don't|do)\b/i,
+          tag: '语法纠正',
+          reason: "主语是第三人称单数（he / she）且为一般现在时，动词需要变三单（goes / has / likes / wants / doesn't）。",
+          replace: (t) => t
+            .replace(/\b(he|she)\s+go\b/ig, '$1 goes')
+            .replace(/\b(he|she)\s+have\b/ig, '$1 has')
+            .replace(/\b(he|she)\s+like\b/ig, '$1 likes')
+            .replace(/\b(he|she)\s+want\b/ig, '$1 wants')
+            .replace(/\b(he|she)\s+don't\b/ig, "$1 doesn't")
+        },
+        {
+          pattern: /\byesterday\b.*\b(go|eat|buy|see|do|have|meet)\b/i,
+          tag: '时态纠正',
+          reason: '句中出现了 yesterday（昨天），动词应使用一般过去时（went / ate / bought / saw / did / had / met）。',
+          replace: (t) => t
+            .replace(/\bgo\b/ig, 'went')
+            .replace(/\beat\b/ig, 'ate')
+            .replace(/\bbuy\b/ig, 'bought')
+            .replace(/\bsee\b/ig, 'saw')
+            .replace(/\bhave\b/ig, 'had')
+            .replace(/\bmeet\b/ig, 'met')
+        },
+        {
+          pattern: /\bhow to say\b/i,
+          tag: '美式口语优化',
+          reason: '“这个用英语怎么说”在美式口语里用 How do you say this 或 How would you put this 更自然。',
+          replace: (t) => t.replace(/\bhow to say\b/ig, 'how do you say')
+        },
+        {
+          pattern: /\bi want a (coffee|latte|tea|water)\b/i,
+          tag: '美式口语优化',
+          reason: "在咖啡店或餐厅点单时，直接说 “I want...” 略显生硬，美国人更常说 “Could I get...?” 或 “I'll do...”",
+          replace: (t) => t.replace(/\bi want a\b/ig, "Could I get a")
+        },
+        {
+          pattern: /\bgive me\b/i,
+          tag: '美式口语优化',
+          reason: '日常交流中直接说 “Give me...” 听起来像命令，改成 “Could I get...” 或 “Can you pass me...” 更礼貌自然。',
+          replace: (t) => t.replace(/\bgive me\b/ig, 'Could I get')
+        },
+        {
+          pattern: /\bi'm interesting in\b|\bi am interesting in\b/i,
+          tag: '语法纠正',
+          reason: '表示“人对某事感兴趣”要用 interested in（interesting 表示“令人感兴趣的”）。',
+          replace: (t) => t.replace(/\b(i'm|i am)\s+interesting in\b/ig, "I'm interested in")
+        },
+        {
+          pattern: /\bi'm boring\b|\bi am boring\b/i,
+          tag: '语法纠正',
+          reason: "I'm boring 意思是“我这人很无聊”；想说“我感到无聊”应该用 I'm bored。",
+          replace: (t) => t.replace(/\b(i'm|i am)\s+boring\b/ig, "I'm bored")
+        },
+        {
+          pattern: /\bi have no idea how to express\b|\bi don't know how to express\b/i,
+          tag: '美式口语优化',
+          reason: "不用直译 “express”，美式口语常说 “I'm not sure how to put it.” 更地道。",
+          better: "I'm not sure how to put it."
+        },
+        {
+          pattern: /\bno problem\b/i,
+          tag: '美式口语补充',
+          reason: '“No problem” 可以用，但若别人道歉或道谢，说 “No worries!” 或 “All good!” 更轻松地道。',
+          better: 'No worries at all!'
+        }
+      ];
+
       function getEnglishTip(enText) {
-        const lower = enText.toLowerCase().trim();
-        if (lower === 'i am fine' || lower === "i'm fine" || lower === 'fine thank you') {
-          return {
-            better: "I'm doing pretty well, thanks! How about you?",
-            reason: '比 “I am fine” 更像日常自然寒暄'
-          };
-        }
-        if (lower.includes('how to say')) {
-          return {
-            better: "How would you put this in English?",
-            reason: '用 put this in English 听起来更地道'
-          };
-        }
-        if (lower.includes('very like')) {
-          return {
-            better: enText.replace(/very like/i, 'really like'),
-            reason: '英语中通常用 really like 而不是 very like'
-          };
-        }
-        if (lower.includes('open the light') || lower.includes('close the light')) {
-          return {
-            better: lower.includes('open') ? 'turn on the light' : 'turn off the light',
-            reason: '开关电器灯光用 turn on / turn off'
-          };
+        const trimmed = (enText || '').trim();
+        if (!trimmed) return null;
+        for (const rule of ENGLISH_COACH_RULES) {
+          if (rule.pattern.test(trimmed)) {
+            const rawBetter = rule.better ? rule.better : rule.replace(trimmed);
+            const cleanBetter = rawBetter.charAt(0).toUpperCase() + rawBetter.slice(1);
+            return {
+              tag: rule.tag,
+              reason: rule.reason,
+              better: /[.!?]$/.test(cleanBetter) ? cleanBetter : cleanBetter + '.'
+            };
+          }
         }
         return null;
       }
@@ -1815,13 +1967,34 @@
           }
 
           if (m.role === 'user-en') {
+            const tipSaved = m.tip ? isSaved(m.tip.better) : false;
             return `<div class="flex flex-col items-end msg-enter">
-              <div class="max-w-[88%] bg-yellow-400 text-yellow-950 rounded-2xl rounded-tr-md px-4 py-2.5 shadow-sm">
-                <p class="text-[15px] leading-relaxed font-semibold">${escapeHtml(m.en)}</p>
+              <div class="max-w-[90%] bg-yellow-400 text-yellow-950 rounded-2xl rounded-tr-md px-4 py-2.5 shadow-sm">
+                <p class="text-[15px] leading-relaxed font-semibold">${renderClickableEnglish(m.en)}</p>
               </div>
-              ${m.tip ? `<div class="max-w-[88%] mt-1.5 px-3 py-2 rounded-xl bg-white border border-yellow-200 text-xs text-gray-700 shadow-sm">
-                <span class="font-bold text-yellow-800">更地道表达：</span>${escapeHtml(m.tip.better)}
-                <span class="block text-[11px] text-gray-500 mt-0.5">${escapeHtml(m.tip.reason)}</span>
+              ${m.tip && !m.tipDismissed ? `<div class="dict-pop-enter max-w-[92%] mt-2 rounded-2xl bg-white border-2 border-yellow-300 p-3 shadow-md text-xs text-gray-800">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center gap-1.5">
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-yellow-400 text-yellow-950 text-[10px] font-black">!</span>
+                    <span class="text-[11px] font-extrabold text-yellow-900">${escapeHtml(m.tip.tag || '表达优化')}</span>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-save-tip="${m.id}" class="p-1 rounded-md hover:bg-yellow-100 cursor-pointer" title="收藏优化表达">
+                      <svg class="w-3.5 h-3.5 ${tipSaved ? 'text-yellow-500 fill-yellow-400' : 'text-yellow-800'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    </button>
+                    <button type="button" data-dismiss-tip="${m.id}" class="px-1.5 py-0.5 rounded-md hover:bg-yellow-100 text-gray-400 hover:text-gray-700 font-bold cursor-pointer" aria-label="关闭提示">×</button>
+                  </div>
+                </div>
+                <p class="text-[11px] text-gray-600 leading-relaxed mb-2">💡 ${escapeHtml(m.tip.reason)}</p>
+                <div class="flex items-center justify-between gap-2 bg-yellow-50 border border-yellow-200 rounded-xl px-2.5 py-2">
+                  <div class="min-w-0">
+                    <span class="block text-[10px] font-bold text-yellow-800">地道美式表达</span>
+                    <p class="text-[13px] font-bold text-gray-900 leading-snug mt-0.5">${renderClickableEnglish(m.tip.better)}</p>
+                  </div>
+                  <button type="button" data-speak="${escapeHtml(m.tip.better)}" class="shrink-0 w-7 h-7 rounded-full bg-yellow-400 hover:bg-yellow-500 text-yellow-950 flex items-center justify-center shadow-sm cursor-pointer" title="听地道发音">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                  </button>
+                </div>
               </div>` : ''}
             </div>`;
           }
@@ -1905,6 +2078,29 @@
             const id = btn.getAttribute('data-save');
             const target = state.messages.find((item) => item.id === id);
             if (target) toggleSavePhrase(target);
+          });
+        });
+        elFeed.querySelectorAll('button[data-save-tip]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-save-tip');
+            const target = state.messages.find((item) => item.id === id);
+            if (target && target.tip) {
+              toggleSavePhrase({
+                en: target.tip.better,
+                zh: '原句：' + target.en,
+                note: target.tip.reason
+              });
+            }
+          });
+        });
+        elFeed.querySelectorAll('button[data-dismiss-tip]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-dismiss-tip');
+            const target = state.messages.find((item) => item.id === id);
+            if (target) {
+              target.tipDismissed = true;
+              renderMessages();
+            }
           });
         });
         elFeed.querySelectorAll('.dict-word').forEach((wordEl) => {
@@ -2120,11 +2316,22 @@
         }
       });
 
-      elBtnClearChat.addEventListener('click', () => {
+      function startFreshConversation() {
+        if (state.isRecording || state.pendingStop) {
+          stopRecording(true);
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        closeDictPopover();
+        elMicDiagBanner.classList.add('hidden');
         elSavedModal.classList.add('hidden');
         loadScenario(state.scenarioId);
-        showToast('已开启新对话');
-      });
+        showToast('已开启全新对话 ✨');
+      }
+
+      elBtnNewChat.addEventListener('click', startFreshConversation);
+      elBtnClearChat.addEventListener('click', startFreshConversation);
 
       // ---------- Init ----------
       elSavedCount.textContent = String(state.savedPhrases.length);
