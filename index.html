@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SunnyTalk 阳光口语 — 日常英语口语练习</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FFFDF5;
+      --bg-soft-yellow: #FEF9C3;
+      --yellow-main: #FACC15;
+      --yellow-hover: #EAB308;
+      --yellow-deep: #CA8A04;
+      --yellow-ink: #713F12;
+      --text-main: #1F2937;
+      --text-muted: #6B7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #FEFCE8;
+      color: var(--text-main);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    /* Hide scrollbar cleanly for scenario tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Recording pulse rings */
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+      100% {
+        transform: scale(1.68);
+        opacity: 0;
+      }
+    }
+
+    .rec-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #FACC15;
+      animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      pointer-events: none;
+    }
+    .rec-ring-2 {
+      animation-delay: 0.55s;
+    }
+
+    /* Waveform animation */
+    @keyframes wave-bar {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    .wave-bar {
+      width: 4px;
+      border-radius: 9999px;
+      background-color: #EAB308;
+      animation: wave-bar 0.9s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.2s; }
+
+    /* Message fade-in */
+    @keyframes msg-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .msg-enter {
+      animation: msg-in 0.28s ease-out forwards;
+    }
+
+    /* Subtle dot typing */
+    @keyframes dot-bounce {
+      0%, 80%, 100% { transform: scale(0.65); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .typing-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #CA8A04;
+      animation: dot-bounce 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    /* Press-and-hold record button safety */
+    #btn-record {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Clickable dictionary words */
+    .dict-word {
+      cursor: pointer;
+      border-radius: 5px;
+      padding: 0 2px;
+      margin: 0 -1px;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .dict-word:hover {
+      background-color: #FEF08A;
+      color: #713F12;
+    }
+    .dict-word:active,
+    .dict-word.is-active {
+      background-color: #FACC15;
+      color: #422006;
+    }
+
+    @keyframes pop-in {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .dict-pop-enter {
+      animation: pop-in 0.18s ease-out forwards;
+    }
+  </style>
+  <meta name="theme-color" content="#FACC15" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SunnyTalk" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+</head>
+<body class="flex justify-center items-stretch h-full">
+  <!-- Main App Frame (mobile-app feel centered on desktop, full width on narrow screens) -->
+  <div class="relative flex flex-col w-full max-w-2xl h-full bg-[#FFFDF5] shadow-[0_0_50px_rgba(202,138,4,0.12)] sm:border-x sm:border-yellow-200/70 overflow-hidden">
+
+    <!-- Header -->
+    <header class="shrink-0 bg-white/95 backdrop-blur border-b border-yellow-200/80 px-4 pt-3 pb-2.5 z-20">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-yellow-400 flex items-center justify-center shadow-sm shadow-yellow-400/40 shrink-0">
+            <svg class="w-5 h-5 text-yellow-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base font-extrabold tracking-tight text-gray-900 leading-tight truncate">SunnyTalk 阳光口语</h1>
+            <p class="text-[11px] font-medium text-yellow-800/80 leading-tight truncate">不会说时直接讲中文，秒变地道英语</p>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-auto-tts" type="button" title="自动朗读对方回复"
+            class="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer bg-yellow-50 text-yellow-900 border-yellow-300 hover:bg-yellow-100">
+            <svg id="icon-tts-on" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="icon-tts-off" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span class="hidden sm:inline" id="label-tts">朗读开</span>
+          </button>
+
+          <button id="btn-open-saved" type="button"
+            class="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold border border-gray-200 bg-white text-gray-700 hover:border-yellow-300 hover:bg-yellow-50 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-yellow-500 fill-yellow-400" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>生词本</span>
+            <span id="saved-count" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-yellow-400 text-yellow-950 text-[10px] font-bold">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scenario Selector Pills -->
+      <nav id="scenario-tabs" aria-label="对话场景" class="flex items-center gap-1.5 mt-2.5 overflow-x-auto no-scrollbar pb-0.5"></nav>
+    </header>
+
+    <!-- Chat Messages Scroll Area -->
+    <main id="chat-feed" class="flex-1 overflow-y-auto px-4 py-4 space-y-4 scroll-smooth">
+      <!-- Populated dynamically -->
+    </main>
+
+    <!-- Quick Inline Status / Live Transcript Bar (shown during recording or typing) -->
+    <div id="live-status-bar" class="hidden shrink-0 mx-4 mb-2 px-3.5 py-2.5 rounded-2xl bg-yellow-50 border border-yellow-300/90 shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="flex items-center gap-1 h-6 shrink-0" aria-hidden="true">
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="live-mode-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-yellow-400 text-yellow-950">中文帮译</span>
+              <span id="live-timer" class="text-xs font-mono font-semibold text-yellow-900">00:00</span>
+            </div>
+            <p id="live-transcript" class="text-sm text-gray-800 mt-0.5 truncate">正在聆听，请直接说话…</p>
+          </div>
+        </div>
+        <button id="btn-cancel-rec" type="button" class="text-xs font-medium text-gray-500 hover:text-gray-800 px-2 py-1 rounded-lg hover:bg-yellow-100 transition cursor-pointer shrink-0">取消</button>
+      </div>
+    </div>
+
+    <!-- Microphone Diagnostic Banner (shown only if recording fails) -->
+    <div id="mic-diag-banner" class="hidden shrink-0 mx-4 mb-2 px-3.5 py-2.5 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-950 shadow-sm">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0 leading-relaxed">
+          <p id="mic-diag-title" class="font-bold text-amber-900">无法启动录音</p>
+          <p id="mic-diag-detail" class="text-[11px] text-amber-800/90 mt-0.5"></p>
+        </div>
+        <button id="btn-close-diag" type="button" class="text-amber-700 hover:text-amber-950 px-1.5 py-0.5 rounded cursor-pointer shrink-0" aria-label="关闭提示">×</button>
+      </div>
+    </div>
+
+    <!-- Optional Keyboard Input Panel (toggled from dock right button) -->
+    <div id="keyboard-panel" class="hidden shrink-0 px-4 pt-2 pb-1 bg-white border-t border-yellow-100">
+      <form id="text-form" class="flex items-center gap-2">
+        <input id="text-input" type="text" autocomplete="off"
+          placeholder="输入英文回复，或直接输入中文自动翻译成地道英语…"
+          class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-yellow-50/70 border border-yellow-200 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:bg-white transition" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-yellow-950 font-semibold text-sm transition shadow-sm cursor-pointer shrink-0">发送</button>
+      </form>
+      <!-- Quick Chinese helper chips -->
+      <div id="quick-chips" class="flex items-center gap-1.5 mt-2 overflow-x-auto no-scrollbar pb-1"></div>
+    </div>
+
+    <!-- Bottom Centered Recording Dock -->
+    <footer class="shrink-0 bg-white border-t border-yellow-200/80 px-4 pt-3 pb-4 z-20 shadow-[0_-8px_30px_rgba(202,138,4,0.06)]">
+      <div class="flex items-center justify-between gap-2 max-w-md mx-auto">
+
+        <!-- Left: Recognition Language Mode Toggle (EN vs 中文帮译) -->
+        <button id="btn-lang-mode" type="button"
+          class="flex flex-col items-center justify-center w-[76px] py-1.5 rounded-2xl border border-yellow-200 bg-yellow-50/80 hover:bg-yellow-100 transition cursor-pointer shrink-0"
+          title="切换语音识别语言">
+          <span id="lang-mode-icon" class="text-sm font-extrabold text-yellow-900 leading-none">EN / 中</span>
+          <span id="lang-mode-label" class="text-[10px] font-semibold text-yellow-800/80 mt-1">当前: 英语</span>
+        </button>
+
+        <!-- Center: Main Record Button (Click to start, click again to stop) -->
+        <div class="relative flex flex-col items-center">
+          <div class="relative w-[72px] h-[72px] flex items-center justify-center">
+            <span id="rec-ring-1" class="rec-ring hidden"></span>
+            <span id="rec-ring-2" class="rec-ring rec-ring-2 hidden"></span>
+            <button id="btn-record" type="button" aria-label="按住说话，松开结束录音" aria-pressed="false"
+              class="relative z-10 w-[72px] h-[72px] rounded-full bg-yellow-400 hover:bg-yellow-500 text-yellow-950 shadow-[0_6px_22px_rgba(234,179,8,0.45)] flex items-center justify-center transition-all duration-150 cursor-pointer border-4 border-white select-none">
+              <!-- Mic icon (idle) -->
+              <svg id="icon-mic" class="w-8 h-8 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+              </svg>
+              <!-- Active waveform/dot icon (holding) -->
+              <svg id="icon-stop" class="w-7 h-7 hidden pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="5" y1="10" x2="5" y2="14"></line>
+                <line x1="9" y1="6" x2="9" y2="18"></line>
+                <line x1="12" y1="3" x2="12" y2="21"></line>
+                <line x1="15" y1="7" x2="15" y2="17"></line>
+                <line x1="19" y1="10" x2="19" y2="14"></line>
+              </svg>
+            </button>
+          </div>
+          <span id="record-hint" class="text-[11px] font-semibold text-gray-500 mt-1.5 whitespace-nowrap">按住说话 · 松开结束</span>
+        </div>
+
+        <!-- Right: Keyboard / Quick Input Toggle -->
+        <button id="btn-toggle-kb" type="button"
+          class="flex flex-col items-center justify-center w-[76px] py-1.5 rounded-2xl border border-gray-200 bg-white hover:border-yellow-300 hover:bg-yellow-50 transition cursor-pointer shrink-0"
+          title="切换打字输入">
+          <svg class="w-4 h-4 text-gray-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="14" x="2" y="5" rx="2"></rect>
+            <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M10 13h4"></path>
+          </svg>
+          <span class="text-[10px] font-semibold text-gray-600 mt-1">打字/示范</span>
+        </button>
+
+      </div>
+    </footer>
+
+    <!-- Saved Phrases Modal -->
+    <div id="saved-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-gray-900/35 backdrop-blur-[2px] p-0 sm:p-4">
+      <div class="w-full sm:max-w-md max-h-[82vh] bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-yellow-200 flex flex-col overflow-hidden">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-yellow-100 bg-yellow-50/70">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-yellow-500 fill-yellow-400" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <h2 class="text-base font-bold text-gray-900">我的地道表达生词本</h2>
+          </div>
+          <button id="btn-close-saved" type="button" class="w-8 h-8 rounded-full hover:bg-yellow-200/60 flex items-center justify-center text-gray-600 cursor-pointer" aria-label="关闭">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div id="saved-list" class="flex-1 overflow-y-auto p-4 space-y-2.5 bg-[#FFFDF5]"></div>
+        <div class="px-5 py-3 border-t border-yellow-100 bg-white flex justify-between items-center text-xs text-gray-500">
+          <span>点击喇叭可反复跟读</span>
+          <button id="btn-clear-chat" type="button" class="text-yellow-800 hover:text-yellow-950 font-semibold cursor-pointer">清空当前对话</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dictionary Lookup Popover (Click outside to close) -->
+    <div id="dict-backdrop" class="hidden fixed inset-0 z-40 bg-gray-900/20 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-3 sm:p-4">
+      <div id="dict-card" class="dict-pop-enter w-full sm:max-w-md max-h-[76vh] bg-white rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.18)] border-2 border-yellow-300 flex flex-col overflow-hidden">
+        <!-- Popover Header -->
+        <div class="shrink-0 px-5 pt-4 pb-3 bg-gradient-to-br from-yellow-50 to-white border-b border-yellow-200/80">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 id="dict-word-title" class="text-xl font-extrabold text-gray-900 tracking-tight">word</h3>
+                <span id="dict-phonetic" class="text-xs font-mono text-yellow-900 bg-yellow-100 px-2 py-0.5 rounded-full"></span>
+              </div>
+              <p class="text-[11px] text-yellow-800/80 mt-1">牛津词典释义与例句 · 点击空白处关闭</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button id="btn-dict-speak" type="button" class="w-8 h-8 rounded-full bg-yellow-400 hover:bg-yellow-500 text-yellow-950 flex items-center justify-center shadow-sm cursor-pointer" title="播放发音">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+              </button>
+              <button id="btn-dict-save" type="button" class="w-8 h-8 rounded-full bg-white hover:bg-yellow-100 border border-yellow-200 text-yellow-700 flex items-center justify-center cursor-pointer" title="收藏单词">
+                <svg id="icon-dict-star" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </button>
+              <button id="btn-dict-close" type="button" class="w-8 h-8 rounded-full hover:bg-yellow-200/60 text-gray-500 flex items-center justify-center cursor-pointer" aria-label="关闭词典">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Popover Body -->
+        <div id="dict-body" class="flex-1 overflow-y-auto px-5 py-3.5 space-y-3 bg-[#FFFDF5]"></div>
+
+        <!-- Popover Footer -->
+        <div class="shrink-0 px-5 py-2.5 bg-white border-t border-yellow-100 flex items-center justify-between gap-2 text-[11px]">
+          <span id="dict-source-label" class="text-gray-400">词典来源：本地精选 + 实时词典</span>
+          <a id="dict-oxford-link" href="https://www.oxfordlearnersdictionaries.com/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 font-bold text-yellow-800 hover:text-yellow-950 underline underline-offset-2">
+            <span>前往牛津词典网页</span>
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-gray-900/90 text-white text-xs font-medium shadow-lg whitespace-nowrap transition-opacity duration-200"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Scenarios & Opening Conversations ----------
+      const SCENARIOS = [
+        {
+          id: 'casual',
+          name: '日常闲聊',
+          partner: 'Alex',
+          openingEn: "Hey! How's your day going so far? Anything fun planned for the weekend?",
+          openingZh: '嗨！今天过得怎么样？周末有什么好玩的安排吗？',
+          quickChips: [
+            '今天有点累，但还不错',
+            '我打算周末在家补觉',
+            '你平时喜欢做什么放松',
+            '这个主意听起来很棒'
+          ],
+          followUps: [
+            { match: /tired|exhausted|sleep|nap|累|睡/i, en: "Sounds like you've earned a good rest! Do you usually watch a show or just chill quietly?", zh: '听起来你确实需要好好休息！你平时会追剧还是安静放空？' },
+            { match: /weekend|plan|trip|movie|周末|电影|出去/i, en: "Nice! That sounds super relaxing. Are you going with friends or heading out solo?", zh: '真不错！听起来很放松。你是和朋友去还是自己去？' },
+            { match: /idea|great|good|awesome|棒|好主意/i, en: "Glad you think so! By the way, have you tried any good restaurants around here lately?", zh: '很高兴你也这么觉得！顺便问一下，你最近在附近吃过什么好吃的吗？' }
+          ],
+          defaults: [
+            { en: "Oh totally, I get what you mean! What do you usually do after work or class?", zh: '完全懂你的意思！你下班或下课后一般会做什么？' },
+            { en: "That's pretty cool! Tell me a bit more about it—I'm curious.", zh: '挺酷的！跟我多说说呗，我挺好奇的。' },
+            { en: "Haha, fair enough! So, any favorite food you've been craving lately?", zh: '哈哈，有道理！你最近有没有特别想吃什么？' }
+          ]
+        },
+        {
+          id: 'cafe',
+          name: '咖啡点单',
+          partner: 'Maya (Barista)',
+          openingEn: "Hi there! Welcome in. What can I get started for you today?",
+          openingZh: '你好！欢迎光临。今天想喝点什么？',
+          quickChips: [
+            '我要一杯大杯冰拿铁少冰',
+            '这里有燕麦奶可以换吗',
+            '帮我打包带走谢谢',
+            '我能刷卡或者手机支付吗'
+          ],
+          followUps: [
+            { match: /latte|coffee|ice|cup|拿铁|咖啡|少冰|冰/i, en: "Sure thing! Would you like that for here or to go? Any pastries today?", zh: '没问题！请问在这里喝还是带走？要不要来点糕点？' },
+            { match: /oat|milk|dairy|燕麦|奶/i, en: "Yep, we have oat milk and almond milk! That's just a tiny extra charge. Sound good?", zh: '有的，我们有燕麦奶和杏仁奶！会加一点点差价，可以吗？' },
+            { match: /to go|take|带走|打包/i, en: "Got it, to go! Your total comes to $5.75. Feel free to tap whenever you're ready.", zh: '好的，打包带走！一共 5.75 美元，随时可以刷卡或手机支付。' }
+          ],
+          defaults: [
+            { en: "No problem at all! Can I get a name for your order?", zh: '完全没问题！请问怎么称呼您？' },
+            { en: "Anything else I can grab for you, like a croissant or a cookie?", zh: '还需要别的吗？比如牛角包或者曲奇？' }
+          ]
+        },
+        {
+          id: 'work',
+          name: '职场交流',
+          partner: 'Jordan',
+          openingEn: "Hey, got a quick minute to sync on the project? How's the timeline looking on your end?",
+          openingZh: '嗨，现在有几分钟对齐一下项目进度吗？你这边时间安排怎么样？',
+          quickChips: [
+            '我稍后把更新发给你',
+            '这部分可能需要再延后一天',
+            '我觉得我们可以先抓重点',
+            '不好意思我刚才没听清'
+          ],
+          followUps: [
+            { match: /later|send|update|email|稍后|发给你|更新/i, en: "Awesome, thanks! Just ping me on chat once it's in my inbox.", zh: '太好了，谢谢！发我邮箱后在群里滴滴我一下就行。' },
+            { match: /delay|tomorrow|push|day|延后|推迟|一天/i, en: "Thanks for the heads-up! Do you need any help unblocking that part?", zh: '谢谢提前说！那部分需要我帮忙协调推进吗？' },
+            { match: /focus|priority|重点|先抓/i, en: "100% agree. Let's nail the core deliverables first and polish the rest later.", zh: '完全同意。我们先搞定核心部分，细节后面再优化。' }
+          ],
+          defaults: [
+            { en: "Makes sense. Let's circle back tomorrow morning to check the status.", zh: '有道理。我们明天早上再碰一下进度。' },
+            { en: "Good call! Thanks for keeping everyone in the loop.", zh: '好主意！谢谢你及时同步大家。' }
+          ]
+        },
+        {
+          id: 'travel',
+          name: '旅行问路',
+          partner: 'Sam',
+          openingEn: "You look like you might be looking for somewhere—need any help with directions?",
+          openingZh: '看你好像在找地方——需要帮忙指路吗？',
+          quickChips: [
+            '请问最近的地铁站怎么走',
+            '走到那里大概要多久',
+            '这附近有什么当地人推荐的店吗',
+            '能帮我拍张照片吗'
+          ],
+          followUps: [
+            { match: /subway|station|metro|train|地铁/i, en: "Just go straight down this block and take a left at the traffic light. You can't miss it!", zh: '沿着这条街直走，到红绿灯左转就是了，特别好找！' },
+            { match: /far|long|walk|minutes|多久|远/i, en: "It's only about a ten-minute walk, super easy to get to.", zh: '走路大概十分钟就到，很近的。' },
+            { match: /photo|picture|拍/i, en: "Of course! Happy to help. Ready? One, two, three—cheese!", zh: '当然可以！准备好了吗？一二三，茄子！' }
+          ],
+          defaults: [
+            { en: "You're very welcome! Enjoy exploring the city today!", zh: '不客气！祝你今天逛得开心！' },
+            { en: "Oh, definitely check out the coffee shop right around the corner if you have time.", zh: '哦对了，有时间一定要去拐角那家咖啡店看看。' }
+          ]
+        },
+        {
+          id: 'shopping',
+          name: '购物沟通',
+          partner: 'Emma',
+          openingEn: "Hi! Feel free to look around, and let me know if you need another size or color.",
+          openingZh: '你好！随便看看，如果需要换尺码或者颜色随时告诉我。',
+          quickChips: [
+            '这件有小一码的吗',
+            '我能试穿一下吗',
+            '这个最近有打折吗',
+            '我再逛逛一会儿回来'
+          ],
+          followUps: [
+            { match: /size|small|medium|large|码/i, en: "Let me check the back real quick—I think we have one left in that size!", zh: '我去仓库帮你看一眼，我记得那个码好像还有最后一件！' },
+            { match: /try|fitting|试穿/i, en: "Sure! The fitting rooms are right over there on the left.", zh: '当然！试衣间就在那边左手边。' },
+            { match: /discount|sale|cheaper|打折|便宜/i, en: "Good timing! Everything on that rack is actually 20% off today.", zh: '你来得真巧！那个架子上的衣服今天正好打八折。' }
+          ],
+          defaults: [
+            { en: "Take your time! I'm right over here if you need anything else.", zh: '慢慢逛！有需要随时叫我。' },
+            { en: "Great choice—that one has been super popular this season!", zh: '眼光真好，这件这一季特别受欢迎！' }
+          ]
+        }
+      ];
+
+      // ---------- Curated Idiomatic Chinese -> English Dictionary ----------
+      const IDIOM_DICT = [
+        { zh: '今天有点累，但还不错', en: "I'm a bit tired today, but doing pretty well overall.", casual: "Kind of tired today, not bad though.", polite: "It's been a tiring day, though things are going well.", note: '用 doing pretty well overall 比 saying I am good 更自然地道' },
+        { zh: '我打算周末在家补觉', en: "I'm planning to catch up on some sleep this weekend.", casual: "Just gonna sleep in and recharge this weekend.", polite: "I plan to get some extra rest at home over the weekend.", note: '“补觉”地道表达是 catch up on sleep，而不是 make up sleep' },
+        { zh: '你平时喜欢做什么放松', en: "What do you usually do to unwind?", casual: "How do you normally chill out?", polite: "What do you like to do to relax in your free time?", note: 'unwind 是母语者超常用的“放松解压”动词' },
+        { zh: '这个主意听起来很棒', en: "That sounds like a great idea!", casual: "Sounds awesome!", polite: "That sounds like a wonderful plan.", note: '也可以简短说 Sounds like a plan!' },
+        { zh: '我要一杯大杯冰拿铁少冰', en: "Could I get a large iced latte with light ice, please?", casual: "I'll do a large iced latte, light ice.", polite: "May I please have a large iced latte with light ice?", note: '“少冰”说 light ice，“去冰”说 no ice' },
+        { zh: '这里有燕麦奶可以换吗', en: "Can I swap in oat milk for that?", casual: "Do you guys have oat milk?", polite: "Is it possible to substitute oat milk?", note: 'swap in / substitute 都是点单换奶的常用说法' },
+        { zh: '帮我打包带走谢谢', en: "Could I get that to go, please? Thanks!", casual: "For takeaway / to go, please.", polite: "I'd like to take that to go, thank you.", note: '美式英语常用 to go，英式常用 takeaway' },
+        { zh: '我能刷卡或者手机支付吗', en: "Can I pay by card or tap to pay?", casual: "Do you take Apple Pay / card?", polite: "Do you accept credit cards or mobile payment?", note: 'tap to pay 指感应刷卡或手机支付' },
+        { zh: '我稍后把更新发给你', en: "I'll send you an update shortly.", casual: "I'll keep you posted in a bit.", polite: "I will follow up with an update shortly.", note: 'keep you posted 是职场高频“随时同步你”表达' },
+        { zh: '这部分可能需要再延后一天', en: "We might need to push this part back by a day.", casual: "Might need an extra day for this bit.", polite: "We may need to extend the deadline for this section by one day.", note: '“延后”常用 push back 或 delay' },
+        { zh: '我觉得我们可以先抓重点', en: "I think we should focus on the top priorities first.", casual: "Let's tackle the main stuff first.", polite: "I suggest we prioritize the key items first.", note: 'tackle the main stuff 听起来干练又地道' },
+        { zh: '不好意思我刚才没听清', en: "Sorry, I didn't quite catch that—could you say that again?", casual: "Sorry, missed that! One more time?", polite: "Pardon me, I didn't catch what you said. Could you repeat that?", note: 'didn\'t quite catch that 比 I didn\'t hear you 更有礼貌' },
+        { zh: '请问最近的地铁站怎么走', en: "Excuse me, could you tell me the way to the nearest subway station?", casual: "Hey, where's the closest subway station?", polite: "Excuse me, could you point me to the nearest metro station?", note: 'the nearest / closest 表示“最近的”' },
+        { zh: '走到那里大概要多久', en: "How long does it take to walk there?", casual: "How far is it on foot?", polite: "Roughly how long is the walk from here?", note: 'on foot 或 walk there 都很地道' },
+        { zh: '这附近有什么当地人推荐的店吗', en: "Any local spots around here you'd recommend?", casual: "Know any good hidden gems nearby?", polite: "Could you recommend any local places worth visiting nearby?", note: 'local spots / hidden gems 指本地人爱去的好店' },
+        { zh: '能帮我拍张照片吗', en: "Would you mind taking a quick photo for me?", casual: "Could you snap a pic for us?", polite: "Would you be so kind as to take a picture for me?", note: 'snap a pic 在旅行时特别自然' },
+        { zh: '这件有小一码的吗', en: "Do you have this one in a smaller size?", casual: "Any chance you have a size down?", polite: "Would you happen to have this in a smaller size?", note: 'a size down 表示“小一码”，a size up 表示“大一码”' },
+        { zh: '我能试穿一下吗', en: "Can I try this on?", casual: "Mind if I try this on?", polite: "Would it be alright if I tried this on?", note: '试衣服用 try on，注意代词放中间 try it on' },
+        { zh: '这个最近有打折吗', en: "Is this on sale right now?", casual: "Any deals on this one?", polite: "Is there currently a discount on this item?", note: 'on sale 是“正在打折促销”' },
+        { zh: '我再逛逛一会儿回来', en: "I'm just browsing for now—I'll be back in a bit.", casual: "Gonna look around a bit more and circle back.", polite: "Thank you, I'll continue looking around and check back shortly.", note: 'just browsing 是拒绝过度推销又能保持礼貌的万能句' },
+        { zh: '我不知道怎么用英语说', en: "I'm not sure how to put this in English.", casual: "Drawing a blank on how to say this!", polite: "I'm trying to find the right words for this in English.", note: 'put this in English 或 find the right words 非常地道' },
+        { zh: '太贵了', en: "That's a little out of my budget.", casual: "Ooh, that's a bit pricey.", polite: "That's slightly more than I was hoping to spend.", note: 'a bit pricey 比 too expensive 更委婉自然' },
+        { zh: '没事没关系', en: "No worries at all!", casual: "All good!", polite: "Please don't worry about it.", note: 'No worries 和 All good 是日常最高频回应' },
+        { zh: '我马上就到', en: "I'm on my way! Be there in a minute.", casual: "Almost there!", polite: "I'm heading over now and will arrive shortly.", note: '日常发消息或口语常说 on my way' },
+        { zh: '谢谢你帮我', en: "Thanks so much for the help!", casual: "Really appreciate it!", polite: "Thank you very much for your assistance.", note: 'Really appreciate it 听起来很真诚' },
+        { zh: '你能说慢一点吗', en: "Could you slow down just a little bit?", casual: "Mind speaking a bit slower?", polite: "Would you mind speaking a little more slowly, please?", note: '直接请求放慢语速完全没问题，外国人很乐意配合' }
+      ];
+
+      // ---------- State ----------
+      const STORAGE_KEY = 'sunnytalk_saved_phrases_v1';
+      let state = {
+        scenarioId: 'casual',
+        messages: [],
+        langMode: 'en', // 'en' or 'zh'
+        autoTTS: true,
+        isRecording: false,
+        recSeconds: 0,
+        recTimer: null,
+        recognition: null,
+        liveText: '',
+        kbOpen: false,
+        savedPhrases: loadSavedPhrases(),
+        replyCounter: 0,
+        isPointerHeld: false,
+        pendingStop: false,
+        activeWordEl: null,
+        currentDictEntry: null,
+        dictCache: {},
+        micBlocked: false,
+        simSampleIndex: 0
+      };
+
+      // ---------- DOM References ----------
+      const elTabs = document.getElementById('scenario-tabs');
+      const elFeed = document.getElementById('chat-feed');
+      const elBtnRecord = document.getElementById('btn-record');
+      const elIconMic = document.getElementById('icon-mic');
+      const elIconStop = document.getElementById('icon-stop');
+      const elRing1 = document.getElementById('rec-ring-1');
+      const elRing2 = document.getElementById('rec-ring-2');
+      const elRecordHint = document.getElementById('record-hint');
+      const elLiveBar = document.getElementById('live-status-bar');
+      const elLiveBadge = document.getElementById('live-mode-badge');
+      const elLiveTimer = document.getElementById('live-timer');
+      const elLiveTranscript = document.getElementById('live-transcript');
+      const elBtnCancelRec = document.getElementById('btn-cancel-rec');
+      const elBtnLangMode = document.getElementById('btn-lang-mode');
+      const elLangModeLabel = document.getElementById('lang-mode-label');
+      const elBtnToggleKb = document.getElementById('btn-toggle-kb');
+      const elKbPanel = document.getElementById('keyboard-panel');
+      const elTextForm = document.getElementById('text-form');
+      const elTextInput = document.getElementById('text-input');
+      const elQuickChips = document.getElementById('quick-chips');
+      const elBtnAutoTts = document.getElementById('btn-auto-tts');
+      const elIconTtsOn = document.getElementById('icon-tts-on');
+      const elIconTtsOff = document.getElementById('icon-tts-off');
+      const elLabelTts = document.getElementById('label-tts');
+      const elBtnOpenSaved = document.getElementById('btn-open-saved');
+      const elSavedModal = document.getElementById('saved-modal');
+      const elBtnCloseSaved = document.getElementById('btn-close-saved');
+      const elSavedList = document.getElementById('saved-list');
+      const elSavedCount = document.getElementById('saved-count');
+      const elBtnClearChat = document.getElementById('btn-clear-chat');
+      const elToast = document.getElementById('toast');
+      const elDictBackdrop = document.getElementById('dict-backdrop');
+      const elDictCard = document.getElementById('dict-card');
+      const elDictWordTitle = document.getElementById('dict-word-title');
+      const elDictPhonetic = document.getElementById('dict-phonetic');
+      const elDictBody = document.getElementById('dict-body');
+      const elDictSourceLabel = document.getElementById('dict-source-label');
+      const elDictOxfordLink = document.getElementById('dict-oxford-link');
+      const elBtnDictSpeak = document.getElementById('btn-dict-speak');
+      const elBtnDictSave = document.getElementById('btn-dict-save');
+      const elIconDictStar = document.getElementById('icon-dict-star');
+      const elBtnDictClose = document.getElementById('btn-dict-close');
+      const elMicDiagBanner = document.getElementById('mic-diag-banner');
+      const elMicDiagTitle = document.getElementById('mic-diag-title');
+      const elMicDiagDetail = document.getElementById('mic-diag-detail');
+      const elBtnCloseDiag = document.getElementById('btn-close-diag');
+
+      // ---------- Helpers ----------
+      function loadSavedPhrases() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function persistSavedPhrases() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedPhrases));
+        } catch (e) {
+          // ignore storage restrictions
+        }
+        elSavedCount.textContent = String(state.savedPhrases.length);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          elToast.classList.add('hidden');
+        }, 2300);
+      }
+
+      function getCurrentScenario() {
+        return SCENARIOS.find((s) => s.id === state.scenarioId) || SCENARIOS[0];
+      }
+
+      function containsChinese(text) {
+        return /[\u4e00-\u9fff]/.test(text);
+      }
+
+      function formatTimer(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      function speakText(text, lang) {
+        if (!('speechSynthesis' in window) || !text) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = lang || 'en-US';
+          utter.rate = 0.94;
+          utter.pitch = 1.02;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          // silent fail on restricted audio environments
+        }
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('已复制地道英语表达');
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('已复制地道英语表达');
+        } catch (e) {
+          showToast('复制失败，请长按选择');
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function isSaved(en) {
+        return state.savedPhrases.some((p) => p.en === en);
+      }
+
+      function toggleSavePhrase(item) {
+        const idx = state.savedPhrases.findIndex((p) => p.en === item.en);
+        if (idx >= 0) {
+          state.savedPhrases.splice(idx, 1);
+          showToast('已从生词本移除');
+        } else {
+          state.savedPhrases.unshift({
+            en: item.en,
+            zh: item.zh || '',
+            note: item.note || '',
+            createdAt: Date.now()
+          });
+          showToast('已收藏到生词本 ⭐');
+        }
+        persistSavedPhrases();
+        renderMessages();
+        renderSavedList();
+      }
+
+      // ---------- Translation Engine (Curated Idiomatic Dict + Public Fallback API) ----------
+      async function translateChineseToIdiomaticEnglish(zhText) {
+        const cleaned = zhText.trim().replace(/[。？！，、,.!?]+$/g, '');
+
+        // 1. Exact or strong substring match in curated idiomatic dictionary
+        const exact = IDIOM_DICT.find((item) => item.zh === cleaned);
+        if (exact) {
+          return { ...exact, source: '精选地道表达' };
+        }
+
+        const partial = IDIOM_DICT.find((item) => {
+          return (cleaned.length >= 3 && item.zh.includes(cleaned)) ||
+                 (item.zh.length >= 3 && cleaned.includes(item.zh));
+        });
+        if (partial) {
+          return { ...partial, zh: zhText.trim(), source: '精选地道表达' };
+        }
+
+        // 2. Public CORS-enabled translation API (MyMemory) with safe timeout & graceful fallback
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 5000);
+          const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(zhText.trim()) + '&langpair=zh-CN|en';
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            const translated = data && data.responseData && data.responseData.translatedText;
+            if (translated && !/MYMEMORY WARNING/i.test(translated)) {
+              const polished = polishEnglish(translated);
+              return {
+                zh: zhText.trim(),
+                en: polished,
+                casual: polished,
+                polite: 'Could I say: ' + polished,
+                note: '已为你转化为自然口语表达，可点击喇叭跟读练习',
+                source: '实时翻译'
+              };
+            }
+          }
+        } catch (e) {
+          // fall through to offline helpful fallback
+        }
+
+        // 3. Keyword-assisted friendly fallback when offline
+        return {
+          zh: zhText.trim(),
+          en: buildKeywordFallback(cleaned),
+          casual: "Let's keep practicing—you're doing great!",
+          polite: '',
+          note: '当前预览环境离线，未能连接在线翻译；点击输入框上方示范句可体验完整地道帮译。',
+          source: '离线提示'
+        };
+      }
+
+      function polishEnglish(str) {
+        let s = String(str).trim();
+        if (!s) return s;
+        s = s.charAt(0).toUpperCase() + s.slice(1);
+        if (!/[.!?]$/.test(s)) s += '.';
+        return s;
+      }
+
+      function buildKeywordFallback(zh) {
+        if (/吃|饭|餐厅|好吃/.test(zh)) return "I'd love to grab something good to eat around here.";
+        if (/喝|水|咖啡|茶/.test(zh)) return "Could I get something to drink, please?";
+        if (/谢|感谢/.test(zh)) return "Thank you so much, I really appreciate it!";
+        if (/抱歉|对不起|不好意思/.test(zh)) return "Sorry about that—my bad!";
+        if (/时间|几点|迟到/.test(zh)) return "Excuse me, do you have the time?";
+        if (/累|困|休息/.test(zh)) return "I'm a bit wiped out today and could use some rest.";
+        return "I'm not quite sure how to put that in English—could you help me phrase it?";
+      }
+
+      // ---------- AI Partner Reply Generator ----------
+      function generatePartnerReply(userEnglishText) {
+        const scenario = getCurrentScenario();
+        for (const item of scenario.followUps) {
+          if (item.match.test(userEnglishText)) {
+            return item;
+          }
+        }
+        const idx = state.replyCounter % scenario.defaults.length;
+        state.replyCounter += 1;
+        return scenario.defaults[idx];
+      }
+
+      // ---------- Gentle English Coaching Tip ----------
+      function getEnglishTip(enText) {
+        const lower = enText.toLowerCase().trim();
+        if (lower === 'i am fine' || lower === "i'm fine" || lower === 'fine thank you') {
+          return {
+            better: "I'm doing pretty well, thanks! How about you?",
+            reason: '比 “I am fine” 更像日常自然寒暄'
+          };
+        }
+        if (lower.includes('how to say')) {
+          return {
+            better: "How would you put this in English?",
+            reason: '用 put this in English 听起来更地道'
+          };
+        }
+        if (lower.includes('very like')) {
+          return {
+            better: enText.replace(/very like/i, 'really like'),
+            reason: '英语中通常用 really like 而不是 very like'
+          };
+        }
+        if (lower.includes('open the light') || lower.includes('close the light')) {
+          return {
+            better: lower.includes('open') ? 'turn on the light' : 'turn off the light',
+            reason: '开关电器灯光用 turn on / turn off'
+          };
+        }
+        return null;
+      }
+
+      // ---------- Process Any User Utterance (Voice or Text) ----------
+      async function handleUserUtterance(rawText) {
+        const text = (rawText || '').trim();
+        if (!text) return;
+
+        const msgId = 'm_' + Date.now() + '_' + Math.random().toString(16).slice(2, 6);
+
+        if (containsChinese(text)) {
+          // 1. Add user Chinese bubble immediately
+          state.messages.push({
+            id: msgId,
+            role: 'user-zh',
+            zh: text
+          });
+          // Add loading indicator message
+          const loadId = 'load_' + Date.now();
+          state.messages.push({ id: loadId, role: 'loading', label: '正在翻译成地道英语…' });
+          renderMessages();
+
+          const trans = await translateChineseToIdiomaticEnglish(text);
+
+          // Remove loading message and insert translation card
+          state.messages = state.messages.filter((m) => m.id !== loadId);
+          state.messages.push({
+            id: 'tr_' + Date.now(),
+            role: 'translation',
+            zh: trans.zh,
+            en: trans.en,
+            casual: trans.casual,
+            polite: trans.polite,
+            note: trans.note,
+            source: trans.source
+          });
+          renderMessages();
+
+          if (state.autoTTS && trans.source !== '离线提示') {
+            speakText(trans.en, 'en-US');
+          }
+
+          // Then AI partner responds naturally to continue conversation
+          setTimeout(() => {
+            const reply = generatePartnerReply(trans.en + ' ' + text);
+            state.messages.push({
+              id: 'ai_' + Date.now(),
+              role: 'ai',
+              en: reply.en,
+              zh: reply.zh,
+              showZh: true
+            });
+            renderMessages();
+          }, 700);
+        } else {
+          // User spoke/typed English
+          const tip = getEnglishTip(text);
+          state.messages.push({
+            id: msgId,
+            role: 'user-en',
+            en: text,
+            tip: tip
+          });
+          renderMessages();
+
+          const loadId = 'load_' + Date.now();
+          state.messages.push({ id: loadId, role: 'loading', label: '对方正在回复…' });
+          renderMessages();
+
+          setTimeout(() => {
+            state.messages = state.messages.filter((m) => m.id !== loadId);
+            const reply = generatePartnerReply(text);
+            state.messages.push({
+              id: 'ai_' + Date.now(),
+              role: 'ai',
+              en: reply.en,
+              zh: reply.zh,
+              showZh: false
+            });
+            renderMessages();
+            if (state.autoTTS) {
+              speakText(reply.en, 'en-US');
+            }
+          }, 650);
+        }
+      }
+
+      // ---------- Built-in Learner Dictionary (Fast Offline Oxford-style Entries) ----------
+      const LOCAL_DICT = {
+        going: {
+          phonetic: '/ˈɡəʊɪŋ/',
+          summaryZh: '正在进行的；打算；离开',
+          meanings: [
+            { pos: 'v. (go 的现在分词)', defZh: '去；进展；进行', defEn: 'moving, progressing, or happening', examples: [{ en: "How's your day going?", zh: '你今天过得怎么样？' }, { en: "Everything is going smoothly.", zh: '一切进展顺利。' }] },
+            { pos: 'adj.', defZh: '现行的；流行的；运行中的', defEn: 'currently active or in operation', examples: [{ en: "What's the going rate for a taxi?", zh: '现在打车一般什么价？' }] }
+          ]
+        },
+        far: {
+          phonetic: '/fɑːr/',
+          summaryZh: '远；到目前为止（so far）',
+          meanings: [
+            { pos: 'adv.', defZh: '远地；在很大程度上', defEn: 'at or to a great distance; by a great amount', examples: [{ en: "How far is it on foot?", zh: '走路过去有多远？' }, { en: "So far, so good.", zh: '到目前为止一切都好。' }] },
+            { pos: 'adj.', defZh: '远的；遥远的', defEn: 'situated at a great distance', examples: [{ en: "She lives in the far north.", zh: '她住在很北边。' }] }
+          ]
+        },
+        fun: {
+          phonetic: '/fʌn/',
+          summaryZh: '乐趣；有趣的；好玩的',
+          meanings: [
+            { pos: 'n.', defZh: '乐趣；娱乐；玩笑', defEn: 'enjoyment, amusement, or lighthearted pleasure', examples: [{ en: "Have fun at the party!", zh: '在派对上玩得开心！' }, { en: "We had so much fun together.", zh: '我们在一起玩得很开心。' }] },
+            { pos: 'adj.', defZh: '有趣的；令人愉快的', defEn: 'amusing, entertaining, or enjoyable', examples: [{ en: "Anything fun planned for the weekend?", zh: '周末有什么好玩的安排吗？' }] }
+          ]
+        },
+        planned: {
+          phonetic: '/plænd/',
+          summaryZh: '计划好的；打算（plan 的过去分词）',
+          meanings: [
+            { pos: 'v. (plan 的过去式/过去分词)', defZh: '计划；打算；安排', defEn: 'decided on and arranged in advance', examples: [{ en: "We planned a short trip.", zh: '我们计划了一次短途旅行。' }] },
+            { pos: 'adj.', defZh: '有计划的；预定的', defEn: 'arranged beforehand', examples: [{ en: "It wasn't a planned meeting.", zh: '这不是提前安排好的会议。' }] }
+          ]
+        },
+        weekend: {
+          phonetic: '/ˌwiːkˈend/',
+          summaryZh: '周末',
+          meanings: [
+            { pos: 'n.', defZh: '周末（周六和周日）', defEn: 'Saturday and Sunday', examples: [{ en: "What are you up to this weekend?", zh: '这个周末你打算干嘛？' }, { en: "We went camping over the weekend.", zh: '我们周末去露营了。' }] }
+          ]
+        },
+        day: {
+          phonetic: '/deɪ/',
+          summaryZh: '一天；白天；日子',
+          meanings: [
+            { pos: 'n.', defZh: '一天；白昼；时期', defEn: 'a period of 24 hours; the time of light', examples: [{ en: "Have a nice day!", zh: '祝你今天愉快！' }, { en: "I'm a bit tired today.", zh: '我今天有点累。' }] }
+          ]
+        },
+        earned: {
+          phonetic: '/ɜːrnd/',
+          summaryZh: '赢得；挣得；值得（earn）',
+          meanings: [
+            { pos: 'v.', defZh: '挣得；赢得；值得拥有', defEn: 'to deserve or get something because of effort', examples: [{ en: "You've earned a good rest.", zh: '你确实值得好好休息一下。' }, { en: "She earned a lot of respect.", zh: '她赢得了很多尊重。' }] }
+          ]
+        },
+        rest: {
+          phonetic: '/rest/',
+          summaryZh: '休息；其余部分',
+          meanings: [
+            { pos: 'n.', defZh: '休息；睡眠；其余（the rest）', defEn: 'a period of relaxing; the remaining part', examples: [{ en: "Get some rest tonight.", zh: '今晚好好休息。' }, { en: "Let's finish the rest tomorrow.", zh: '剩下的明天再做吧。' }] },
+            { pos: 'v.', defZh: '休息；依靠；搁置', defEn: 'to cease work or movement to relax', examples: [{ en: "Rest your eyes for a few minutes.", zh: '让眼睛休息几分钟。' }] }
+          ]
+        },
+        chill: {
+          phonetic: '/tʃɪl/',
+          summaryZh: '放松；冷静；寒意',
+          meanings: [
+            { pos: 'v.', defZh: '（口语）放松；消磨时间；冷藏', defEn: 'to relax and take it easy; to make cold', examples: [{ en: "Let's just chill at home.", zh: '咱们就在家放松一下吧。' }] },
+            { pos: 'n.', defZh: '寒意；冷气', defEn: 'an unpleasant feeling of coldness', examples: [{ en: "There's a chill in the air.", zh: '空气中透着一丝寒意。' }] },
+            { pos: 'adj.', defZh: '（口语）随和的；放松的', defEn: 'relaxed and easy-going', examples: [{ en: "He's really chill about it.", zh: '他对这事心态特别好。' }] }
+          ]
+        },
+        started: {
+          phonetic: '/ˈstɑːrtɪd/',
+          summaryZh: '开始；启动（start）',
+          meanings: [
+            { pos: 'v.', defZh: '开始；创办；出发', defEn: 'begin to do or happen', examples: [{ en: "What can I get started for you today?", zh: '今天想点些什么？' }, { en: "Let's get started right away.", zh: '我们马上开始吧。' }] }
+          ]
+        },
+        extra: {
+          phonetic: '/ˈekstrə/',
+          summaryZh: '额外的；另加的',
+          meanings: [
+            { pos: 'adj.', defZh: '额外的；附加的', defEn: 'added to an existing amount', examples: [{ en: "That's just a tiny extra charge.", zh: '这只是多加一点点费用。' }] },
+            { pos: 'n.', defZh: '额外费用；附加物；群众演员', defEn: 'an item or charge added on top', examples: [{ en: "The extras are optional.", zh: '附加项是可选的。' }] },
+            { pos: 'adv.', defZh: '格外；特别', defEn: 'to a greater extent than usual', examples: [{ en: "Make it extra hot, please.", zh: '请帮我做特别烫一点。' }] }
+          ]
+        },
+        charge: {
+          phonetic: '/tʃɑːrdʒ/',
+          summaryZh: '费用；充电；负责；指控',
+          meanings: [
+            { pos: 'n.', defZh: '费用；掌管；充电量', defEn: 'a price asked for goods or services; responsibility', examples: [{ en: "Is there an extra charge for oat milk?", zh: '换燕麦奶需要另收费吗？' }, { en: "She's in charge of the team.", zh: '她负责这个团队。' }] },
+            { pos: 'v.', defZh: '收费；充电；冲锋；指控', defEn: 'to demand a price; to store electricity', examples: [{ en: "I need to charge my phone.", zh: '我需要给手机充下电。' }] }
+          ]
+        },
+        total: {
+          phonetic: '/ˈtoʊtl/',
+          summaryZh: '总计；总额；完全的',
+          meanings: [
+            { pos: 'n.', defZh: '总数；合计金额', defEn: 'the whole number or amount', examples: [{ en: "Your total comes to $5.75.", zh: '您一共消费 5.75 美元。' }] },
+            { pos: 'adj.', defZh: '完全的；总体的', defEn: 'comprising the whole number or amount', examples: [{ en: "It was a total surprise.", zh: '这完全是个惊喜。' }] },
+            { pos: 'v.', defZh: '共计；达到总数', defEn: 'amount in number to', examples: [{ en: "The bill totaled $40.", zh: '账单共计 40 美元。' }] }
+          ]
+        },
+        sync: {
+          phonetic: '/sɪŋk/',
+          summaryZh: '同步；对齐进度',
+          meanings: [
+            { pos: 'v.', defZh: '同步；协调一致', defEn: 'to align or coordinate schedules/data', examples: [{ en: "Got a quick minute to sync on the project?", zh: '有几分钟对齐一下项目进度吗？' }] },
+            { pos: 'n.', defZh: '同步（in sync / out of sync）', defEn: 'the state of working together harmoniously', examples: [{ en: "Our calendars are finally in sync.", zh: '我们的日程终于对齐了。' }] }
+          ]
+        },
+        timeline: {
+          phonetic: '/ˈtaɪmlaɪn/',
+          summaryZh: '时间表；时间线',
+          meanings: [
+            { pos: 'n.', defZh: '时间安排；进度表；时间轴', defEn: 'a schedule showing key dates and events', examples: [{ en: "How's the timeline looking on your end?", zh: '你那边的时间安排怎么样？' }] }
+          ]
+        },
+        update: {
+          phonetic: '/ˈʌpdeɪt/',
+          summaryZh: '更新；最新进展',
+          meanings: [
+            { pos: 'n.', defZh: '最新消息；进展汇报；软件更新', defEn: 'new information or a newer version', examples: [{ en: "I'll send you an update shortly.", zh: '我稍后把最新进展发给你。' }] },
+            { pos: 'v.', defZh: '更新；向某人通报最新情况', defEn: 'to make more modern or inform with latest news', examples: [{ en: "Keep me updated!", zh: '有新情况随时告诉我！' }] }
+          ]
+        },
+        unblocking: {
+          phonetic: '/ʌnˈblɒkɪŋ/',
+          summaryZh: '打通卡点；疏通障碍（unblock）',
+          meanings: [
+            { pos: 'v.', defZh: '解除阻碍；解决卡点；取消屏蔽', defEn: 'to remove an obstacle preventing progress', examples: [{ en: "Do you need help unblocking that part?", zh: '那部分需要我帮忙打通卡点吗？' }] }
+          ]
+        },
+        heads: {
+          phonetic: '/hedz/',
+          summaryZh: '提示（heads-up）；头',
+          meanings: [
+            { pos: 'n. (短语 heads-up)', defZh: '提前通知；温馨提醒', defEn: 'an advance warning or notice', examples: [{ en: "Thanks for the heads-up!", zh: '谢谢你的提前提醒！' }] }
+          ]
+        },
+        nail: {
+          phonetic: '/neɪl/',
+          summaryZh: '搞定；完美完成；钉子；指甲',
+          meanings: [
+            { pos: 'v.', defZh: '（口语）圆满完成；精准掌握', defEn: 'to perform or complete something successfully', examples: [{ en: "Let's nail the core deliverables first.", zh: '我们先搞定核心交付内容。' }] },
+            { pos: 'n.', defZh: '指甲；钉子', defEn: 'the hard covering on fingers/toes; a metal spike', examples: [{ en: "She painted her nails yellow.", zh: '她把指甲涂成了黄色。' }] }
+          ]
+        },
+        polish: {
+          phonetic: '/ˈpɒlɪʃ/',
+          summaryZh: '润色；打磨；抛光',
+          meanings: [
+            { pos: 'v.', defZh: '完善；润色；擦亮', defEn: 'to refine or improve; to make shiny', examples: [{ en: "We can polish the rest later.", zh: '剩下的细节我们后面再打磨。' }] },
+            { pos: 'n.', defZh: '抛光剂；优雅；光泽', defEn: 'a substance used to shine; refinement', examples: [{ en: "Add a final polish to the report.", zh: '给报告做最后的润色。' }] }
+          ]
+        },
+        circle: {
+          phonetic: '/ˈsɜːrkl/',
+          summaryZh: '回过头再沟通（circle back）；圆圈',
+          meanings: [
+            { pos: 'v. (circle back)', defZh: '稍后再联系/讨论；绕圈', defEn: 'to return to a topic later', examples: [{ en: "Let's circle back tomorrow morning.", zh: '我们明天早上再碰一下。' }] },
+            { pos: 'n.', defZh: '圆圈；圈子', defEn: 'a round plane figure; a group of friends', examples: [{ en: "She has a wide circle of friends.", zh: '她交友很广。' }] }
+          ]
+        },
+        loop: {
+          phonetic: '/luːp/',
+          summaryZh: '知情范围（in the loop）；循环',
+          meanings: [
+            { pos: 'n. (in the loop)', defZh: '信息圈；循环；环', defEn: 'being informed about decisions/progress', examples: [{ en: "Thanks for keeping everyone in the loop.", zh: '谢谢你及时向大家同步情况。' }] },
+            { pos: 'v.', defZh: '把某人拉入讨论；绕成环', defEn: 'to include someone in communication', examples: [{ en: "I'll loop you in on the email.", zh: '我在邮件里抄送你。' }] }
+          ]
+        },
+        directions: {
+          phonetic: '/dəˈrekʃnz/',
+          summaryZh: '指路；方向；使用说明',
+          meanings: [
+            { pos: 'n.', defZh: '路线指引；方向；说明', defEn: 'instructions on how to reach a place', examples: [{ en: "Need any help with directions?", zh: '需要帮忙指路吗？' }] }
+          ]
+        },
+        block: {
+          phonetic: '/blɒk/',
+          summaryZh: '街区；阻挡；木块',
+          meanings: [
+            { pos: 'n.', defZh: '街区；大楼；方块', defEn: 'an area of buildings bounded by streets', examples: [{ en: "Go straight down this block.", zh: '沿着这个街区直走。' }] },
+            { pos: 'v.', defZh: '阻挡；屏蔽；堵塞', defEn: 'to stop movement or view', examples: [{ en: "Sorry, my car is blocking the gate.", zh: '不好意思，我的车挡住门了。' }] }
+          ]
+        },
+        corner: {
+          phonetic: '/ˈkɔːrnər/',
+          summaryZh: '拐角；角落',
+          meanings: [
+            { pos: 'n.', defZh: '街角；角落；困境', defEn: 'the place where two streets or walls meet', examples: [{ en: "Check out the café around the corner.", zh: '去看看拐角那家咖啡店。' }] },
+            { pos: 'v.', defZh: '转弯；把……逼入绝境', defEn: 'to turn a corner or trap someone', examples: [{ en: "Take it slow when you corner.", zh: '转弯的时候开慢点。' }] }
+          ]
+        },
+        fitting: {
+          phonetic: '/ˈfɪtɪŋ/',
+          summaryZh: '试衣（fitting room）；合适的',
+          meanings: [
+            { pos: 'n. (fitting room)', defZh: '试衣间；试穿；配件', defEn: 'trying on clothes; a small fixed part', examples: [{ en: "The fitting rooms are on the left.", zh: '试衣间就在左手边。' }] },
+            { pos: 'adj.', defZh: '恰当的；相称的', defEn: 'suitable or appropriate for the occasion', examples: [{ en: "That was a fitting end to the trip.", zh: '这为旅程画上了恰当的句号。' }] }
+          ]
+        },
+        rack: {
+          phonetic: '/ræk/',
+          summaryZh: '衣架；货架',
+          meanings: [
+            { pos: 'n.', defZh: '挂衣架；架子', defEn: 'a framework for holding or displaying clothes', examples: [{ en: "Everything on that rack is 20% off.", zh: '那个架子上的衣服都打八折。' }] }
+          ]
+        },
+        season: {
+          phonetic: '/ˈsiːzn/',
+          summaryZh: '季节；季；调味',
+          meanings: [
+            { pos: 'n.', defZh: '季节；旺季；剧集的一季', defEn: 'one of the four divisions of the year', examples: [{ en: "It's been super popular this season!", zh: '这一季它特别受欢迎！' }] },
+            { pos: 'v.', defZh: '给（食物）调味', defEn: 'to add salt, herbs, or spices', examples: [{ en: "Season with salt and pepper.", zh: '用盐和胡椒调味。' }] }
+          ]
+        },
+        size: {
+          phonetic: '/saɪz/',
+          summaryZh: '尺码；大小',
+          meanings: [
+            { pos: 'n.', defZh: '尺码；尺寸；规模', defEn: 'how large or small something is', examples: [{ en: "Do you need another size?", zh: '你需要换个尺码吗？' }] }
+          ]
+        },
+        try: {
+          phonetic: '/traɪ/',
+          summaryZh: '尝试；试穿（try on）',
+          meanings: [
+            { pos: 'v.', defZh: '尝试；试用；试穿', defEn: 'to make an effort or test something', examples: [{ en: "Can I try this on?", zh: '我能试穿一下吗？' }] },
+            { pos: 'n.', defZh: '尝试', defEn: 'an attempt to do something', examples: [{ en: "Give it a try!", zh: '试一试吧！' }] }
+          ]
+        },
+        unwind: {
+          phonetic: '/ˌʌnˈwaɪnd/',
+          summaryZh: '放松解压；解开',
+          meanings: [
+            { pos: 'v.', defZh: '放松身心；解开（缠绕物）', defEn: 'to relax after a period of work or tension', examples: [{ en: "What do you usually do to unwind?", zh: '你平时喜欢做什么放松？' }] }
+          ]
+        },
+        pastry: {
+          phonetic: '/ˈpeɪstri/',
+          summaryZh: '糕点；酥皮点心',
+          meanings: [
+            { pos: 'n.', defZh: '西点；油酥面团', defEn: 'a sweet baked food made with dough', examples: [{ en: "Any pastries today?", zh: '今天要不要来点糕点？' }] }
+          ]
+        },
+        pastries: {
+          phonetic: '/ˈpeɪstriz/',
+          summaryZh: '糕点（pastry 的复数）',
+          meanings: [
+            { pos: 'n.', defZh: '各类酥皮糕点、甜点', defEn: 'plural of pastry: baked goods like croissants', examples: [{ en: "Fresh pastries are baked every morning.", zh: '每天早上都有新鲜烘焙的糕点。' }] }
+          ]
+        },
+        curious: {
+          phonetic: '/ˈkjʊəriəs/',
+          summaryZh: '好奇的；求知欲强的',
+          meanings: [
+            { pos: 'adj.', defZh: '好奇的；奇特的', defEn: 'eager to know or learn something', examples: [{ en: "Tell me more—I'm curious.", zh: '多跟我说说，我挺好奇的。' }] }
+          ]
+        },
+        craving: {
+          phonetic: '/ˈkreɪvɪŋ/',
+          summaryZh: '特别渴望；嘴馋想吃',
+          meanings: [
+            { pos: 'v. (crave)', defZh: '渴望；非常想吃', defEn: 'having a strong desire for something', examples: [{ en: "I've been craving ramen lately.", zh: '我最近特别馋拉面。' }] },
+            { pos: 'n.', defZh: '强烈的渴望', defEn: 'a powerful desire', examples: [{ en: "I have a craving for sweets.", zh: '我特别想吃甜食。' }] }
+          ]
+        },
+        fair: {
+          phonetic: '/fer/',
+          summaryZh: '公平的；有道理（fair enough）；集市',
+          meanings: [
+            { pos: 'adj.', defZh: '公平的；合理的；浅色的', defEn: 'just and reasonable', examples: [{ en: "Haha, fair enough!", zh: '哈哈，说得有道理！' }] },
+            { pos: 'n.', defZh: '集市；展览会', defEn: 'a public gathering or exhibition', examples: [{ en: "Let's visit the book fair.", zh: '我们去逛逛书展吧。' }] }
+          ]
+        },
+        great: {
+          phonetic: '/ɡreɪt/',
+          summaryZh: '极好的；伟大的',
+          meanings: [
+            { pos: 'adj.', defZh: '很棒的；巨大的；杰出的', defEn: 'very good, enjoyable, or large', examples: [{ en: "Great choice!", zh: '选得真好！' }, { en: "That sounds like a great idea.", zh: '这主意听起来棒极了。' }] }
+          ]
+        },
+        quick: {
+          phonetic: '/kwɪk/',
+          summaryZh: '快速的；简短的',
+          meanings: [
+            { pos: 'adj.', defZh: '快的；简短的', defEn: 'moving fast or lasting a short time', examples: [{ en: "Let me check the back real quick.", zh: '我去仓库很快帮你看一眼。' }] }
+          ]
+        },
+        relaxing: {
+          phonetic: '/rɪˈlæksɪŋ/',
+          summaryZh: '令人放松的；惬意的',
+          meanings: [
+            { pos: 'adj.', defZh: '让人放松的；舒缓的', defEn: 'reducing tension or anxiety', examples: [{ en: "That sounds super relaxing.", zh: '听起来超级惬意放松。' }] }
+          ]
+        },
+        solo: {
+          phonetic: '/ˈsoʊloʊ/',
+          summaryZh: '独自地；单人',
+          meanings: [
+            { pos: 'adv. / adj.', defZh: '独自一人的；单人完成的', defEn: 'done by one person alone', examples: [{ en: "Are you heading out solo?", zh: '你是自己一个人出门吗？' }] },
+            { pos: 'n.', defZh: '独奏；独唱', defEn: 'a performance by one person', examples: [{ en: "She played a piano solo.", zh: '她弹了一首钢琴独奏。' }] }
+          ]
+        }
+      };
+
+      // Wrap English words inside clickable spans while preserving punctuation
+      function renderClickableEnglish(text) {
+        const escaped = escapeHtml(text);
+        return escaped.replace(/([A-Za-z]+(?:'[A-Za-z]+)?)/g, (match) => {
+          const clean = match.toLowerCase().replace(/^'+|'+$/g, '');
+          return `<span class="dict-word" role="button" tabindex="0" data-dict-word="${clean}">${match}</span>`;
+        });
+      }
+
+      function normalizeWordForLookup(raw) {
+        let w = String(raw || '').toLowerCase().trim();
+        w = w.replace(/^[^a-z]+|[^a-z]+$/g, '');
+        if (w.includes("'")) {
+          // handle contractions like how's / you've / can't
+          const base = w.split("'")[0];
+          if (LOCAL_DICT[w]) return w;
+          if (base.length >= 2) return base;
+        }
+        return w;
+      }
+
+      function updateDictStarUI(word) {
+        const saved = state.savedPhrases.some((p) => p.en.toLowerCase() === word.toLowerCase());
+        if (saved) {
+          elIconDictStar.classList.add('text-yellow-500', 'fill-yellow-400');
+          elIconDictStar.classList.remove('text-yellow-700');
+        } else {
+          elIconDictStar.classList.remove('text-yellow-500', 'fill-yellow-400');
+          elIconDictStar.classList.add('text-yellow-700');
+        }
+      }
+
+      function closeDictPopover() {
+        elDictBackdrop.classList.add('hidden');
+        if (state.activeWordEl) {
+          state.activeWordEl.classList.remove('is-active');
+          state.activeWordEl = null;
+        }
+        state.currentDictEntry = null;
+      }
+
+      function renderDictEntry(entry) {
+        elDictWordTitle.textContent = entry.word;
+        elDictPhonetic.textContent = entry.phonetic || '';
+        elDictPhonetic.classList.toggle('hidden', !entry.phonetic);
+        elDictSourceLabel.textContent = entry.sourceLabel || '词典来源：本地精选 + 实时词典';
+        elDictOxfordLink.href = 'https://www.oxfordlearnersdictionaries.com/definition/english/' + encodeURIComponent(entry.word);
+        updateDictStarUI(entry.word);
+
+        let html = '';
+        if (entry.summaryZh) {
+          html += `<div class="px-3.5 py-2.5 rounded-2xl bg-yellow-100/75 border border-yellow-200 text-sm font-bold text-yellow-950">${escapeHtml(entry.summaryZh)}</div>`;
+        }
+
+        if (entry.meanings && entry.meanings.length > 0) {
+          html += entry.meanings.map((m) => {
+            const exHtml = (m.examples && m.examples.length > 0)
+              ? `<div class="mt-2 space-y-1.5 pl-2.5 border-l-2 border-yellow-300">
+                  ${m.examples.map((ex) => `
+                    <div class="text-xs leading-relaxed">
+                      <p class="text-gray-800 font-medium">${escapeHtml(ex.en)}</p>
+                      ${ex.zh ? `<p class="text-gray-500 mt-0.5">${escapeHtml(ex.zh)}</p>` : ''}
+                    </div>
+                  `).join('')}
+                </div>`
+              : '';
+            return `<div class="bg-white rounded-2xl border border-yellow-200/80 p-3 shadow-sm">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-yellow-400/90 text-yellow-950">${escapeHtml(m.pos || '释义')}</span>
+              </div>
+              ${m.defZh ? `<p class="text-sm font-bold text-gray-900">${escapeHtml(m.defZh)}</p>` : ''}
+              ${m.defEn ? `<p class="text-xs text-gray-600 mt-0.5">${escapeHtml(m.defEn)}</p>` : ''}
+              ${exHtml}
+            </div>`;
+          }).join('');
+        } else {
+          html += `<div class="bg-white rounded-2xl border border-yellow-200 p-4 text-center text-xs text-gray-600">
+            <p class="font-semibold text-gray-800">暂未在离线词典中找到完整释义</p>
+            <p class="mt-1">可点击右下角“前往牛津词典网页”查看完整权威翻译与造句。</p>
+          </div>`;
+        }
+
+        elDictBody.innerHTML = html;
+      }
+
+      async function openDictLookup(rawWord, triggerEl) {
+        const word = normalizeWordForLookup(rawWord);
+        if (!word) return;
+
+        if (state.activeWordEl) {
+          state.activeWordEl.classList.remove('is-active');
+        }
+        state.activeWordEl = triggerEl || null;
+        if (state.activeWordEl) state.activeWordEl.classList.add('is-active');
+
+        elDictBackdrop.classList.remove('hidden');
+        elDictWordTitle.textContent = word;
+        elDictPhonetic.textContent = '';
+        elDictPhonetic.classList.add('hidden');
+        elDictOxfordLink.href = 'https://www.oxfordlearnersdictionaries.com/definition/english/' + encodeURIComponent(word);
+        elDictBody.innerHTML = `<div class="py-8 flex flex-col items-center justify-center gap-2 text-xs text-gray-500">
+          <div class="flex items-center gap-1"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
+          <span>正在查询 ${escapeHtml(word)} 的全部释义与例句…</span>
+        </div>`;
+
+        // 1. Check cache
+        if (state.dictCache[word]) {
+          state.currentDictEntry = state.dictCache[word];
+          renderDictEntry(state.currentDictEntry);
+          return;
+        }
+
+        // 2. Check rich built-in learner dictionary first
+        if (LOCAL_DICT[word]) {
+          const local = {
+            word,
+            phonetic: LOCAL_DICT[word].phonetic,
+            summaryZh: LOCAL_DICT[word].summaryZh,
+            meanings: LOCAL_DICT[word].meanings,
+            sourceLabel: '词典来源：本地精选牛津风释义'
+          };
+          state.dictCache[word] = local;
+          state.currentDictEntry = local;
+          renderDictEntry(local);
+          return;
+        }
+
+        // 3. Query public CORS dictionary APIs for comprehensive definitions + Chinese translation
+        let phonetic = '';
+        let summaryZh = '';
+        const meanings = [];
+
+        const fetchDict = (async () => {
+          try {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), 5000);
+            const res = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word), { signal: ctrl.signal });
+            clearTimeout(t);
+            if (!res.ok) return;
+            const data = await res.json();
+            if (!Array.isArray(data) || !data[0]) return;
+            const entry = data[0];
+            phonetic = entry.phonetic || (entry.phonetics && entry.phonetics.find((p) => p.text)?.text) || '';
+            (entry.meanings || []).forEach((m) => {
+              const defs = (m.definitions || []).slice(0, 3);
+              defs.forEach((d) => {
+                meanings.push({
+                  pos: m.partOfSpeech || 'word',
+                  defZh: '',
+                  defEn: d.definition || '',
+                  examples: d.example ? [{ en: d.example, zh: '' }] : []
+                });
+              });
+            });
+          } catch (e) {
+            // graceful offline fallback
+          }
+        })();
+
+        const fetchZh = (async () => {
+          try {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), 5000);
+            const res = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(word) + '&langpair=en|zh-CN', { signal: ctrl.signal });
+            clearTimeout(t);
+            if (!res.ok) return;
+            const data = await res.json();
+            const tr = data && data.responseData && data.responseData.translatedText;
+            if (tr && !/MYMEMORY WARNING/i.test(tr)) {
+              summaryZh = tr.trim();
+            }
+          } catch (e) {
+            // ignore
+          }
+        })();
+
+        await Promise.all([fetchDict, fetchZh]);
+
+        const finalEntry = {
+          word,
+          phonetic,
+          summaryZh,
+          meanings,
+          sourceLabel: meanings.length > 0 ? '词典来源：实时在线词典 + 牛津链接' : '词典来源：离线模式（可点右侧牛津网页）'
+        };
+
+        // Guard against user closing or clicking another word before fetch finished
+        if (elDictBackdrop.classList.contains('hidden')) return;
+        if (elDictWordTitle.textContent !== word) return;
+
+        state.dictCache[word] = finalEntry;
+        state.currentDictEntry = finalEntry;
+        renderDictEntry(finalEntry);
+      }
+
+      // ---------- Recording Logic (Press & Hold to record, Release to stop) ----------
+      const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      function updateRecordUI() {
+        if (state.isRecording) {
+          elBtnRecord.setAttribute('aria-pressed', 'true');
+          elBtnRecord.setAttribute('aria-label', '点击结束录音');
+          elBtnRecord.classList.remove('bg-yellow-400', 'hover:bg-yellow-500');
+          elBtnRecord.classList.add('bg-amber-500', 'hover:bg-amber-600', 'text-white');
+          elIconMic.classList.add('hidden');
+          elIconStop.classList.remove('hidden');
+          elRing1.classList.remove('hidden');
+          elRing2.classList.remove('hidden');
+          elRecordHint.textContent = '正在录音 · 松开结束';
+          elRecordHint.classList.add('text-amber-700');
+          elRecordHint.classList.remove('text-gray-500');
+          elBtnRecord.classList.add('scale-105');
+
+          elLiveBar.classList.remove('hidden');
+          elLiveBadge.textContent = state.langMode === 'zh' ? '中文帮译模式' : '英语对话模式';
+          elLiveTimer.textContent = formatTimer(state.recSeconds);
+          elLiveTranscript.textContent = state.liveText || (state.langMode === 'zh' ? '按住说话，松开后自动翻成地道英语…' : '按住说话，正在聆听英语…');
+        } else {
+          elBtnRecord.setAttribute('aria-pressed', 'false');
+          elBtnRecord.setAttribute('aria-label', '按住说话，松开结束录音');
+          elBtnRecord.classList.add('bg-yellow-400', 'hover:bg-yellow-500', 'text-yellow-950');
+          elBtnRecord.classList.remove('bg-amber-500', 'hover:bg-amber-600', 'text-white', 'scale-105');
+          elIconMic.classList.remove('hidden');
+          elIconStop.classList.add('hidden');
+          elRing1.classList.add('hidden');
+          elRing2.classList.add('hidden');
+          elRecordHint.textContent = '按住说话 · 松开结束';
+          elRecordHint.classList.remove('text-amber-700');
+          elRecordHint.classList.add('text-gray-500');
+          elLiveBar.classList.add('hidden');
+        }
+      }
+
+      let finalizeTimer = null;
+
+      function startRecording() {
+        if (state.isRecording) return;
+        clearTimeout(finalizeTimer);
+
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+
+        function showMicDiag(title, detail) {
+          elMicDiagTitle.textContent = title;
+          elMicDiagDetail.textContent = detail;
+          elMicDiagBanner.classList.remove('hidden');
+        }
+
+        elMicDiagBanner.classList.add('hidden');
+
+        if (!SpeechRecognitionAPI) {
+          openKeyboardPanel();
+          showMicDiag(
+            '当前环境不支持浏览器语音识别',
+            '未检测到 SpeechRecognition 接口。请下载后用最新版 Chrome 打开，或直接在下方输入。'
+          );
+          return;
+        }
+
+        state.isRecording = true;
+        state.pendingStop = false;
+        state.recSeconds = 0;
+        state.liveText = '';
+        updateRecordUI();
+
+        clearInterval(state.recTimer);
+        state.recTimer = setInterval(() => {
+          state.recSeconds += 1;
+          elLiveTimer.textContent = formatTimer(state.recSeconds);
+        }, 1000);
+
+        try {
+          const rec = new SpeechRecognitionAPI();
+          rec.lang = state.langMode === 'zh' ? 'zh-CN' : 'en-US';
+          rec.continuous = true;
+          rec.interimResults = true;
+
+          rec.onresult = (event) => {
+            let finalPart = '';
+            let interimPart = '';
+            for (let i = 0; i < event.results.length; i++) {
+              const r = event.results[i];
+              if (r.isFinal) {
+                finalPart += r[0].transcript;
+              } else {
+                interimPart += r[0].transcript;
+              }
+            }
+            state.liveText = (finalPart + interimPart).trim();
+            elLiveTranscript.textContent = state.liveText || '正在识别…';
+          };
+
+          rec.onerror = (event) => {
+            const errCode = event && event.error ? event.error : 'unknown';
+            if (errCode === 'aborted') return;
+            state.recognition = null;
+            clearInterval(state.recTimer);
+            clearTimeout(finalizeTimer);
+            state.isRecording = false;
+            state.pendingStop = false;
+            state.liveText = '';
+            updateRecordUI();
+            openKeyboardPanel();
+
+            const reasonMap = {
+              'not-allowed': '当前页面或预览窗口拦截了麦克风权限（not-allowed）。下载到本地并用 Chrome 打开后可正常授权。',
+              'service-not-allowed': '当前环境禁用了语音识别服务（service-not-allowed）。',
+              'audio-capture': '没有检测到可用的麦克风音频输入（audio-capture），请检查输入设备是否被占用或静音。',
+              'network': '语音识别服务连接失败（network），请检查网络连接。',
+              'no-speech': '没有检测到人声（no-speech），请靠近麦克风按住说话。'
+            };
+            showMicDiag(
+              '录音中断：' + errCode,
+              reasonMap[errCode] || ('语音识别返回错误：' + errCode)
+            );
+          };
+
+          rec.onend = () => {
+            if (state.pendingStop) {
+              clearTimeout(finalizeTimer);
+              const finalCaptured = state.liveText.trim();
+              state.pendingStop = false;
+              state.recognition = null;
+              state.isRecording = false;
+              state.liveText = '';
+              updateRecordUI();
+              if (finalCaptured) {
+                handleUserUtterance(finalCaptured);
+              } else {
+                showToast('没有识别到语音，请靠近麦克风重试');
+              }
+            } else if (state.isRecording && state.recognition === rec && !state.isPointerHeld) {
+              stopRecording(false);
+            }
+          };
+
+          state.recognition = rec;
+          rec.start();
+        } catch (e) {
+          clearInterval(state.recTimer);
+          state.isRecording = false;
+          state.liveText = '';
+          updateRecordUI();
+          openKeyboardPanel();
+          showMicDiag('无法启动录音', '浏览器调用麦克风失败：' + (e && e.message ? e.message : '未知错误'));
+        }
+      }
+
+      function stopRecording(cancelOnly) {
+        clearInterval(state.recTimer);
+        clearTimeout(finalizeTimer);
+
+        if (cancelOnly) {
+          state.pendingStop = false;
+          if (state.recognition) {
+            const rec = state.recognition;
+            state.recognition = null;
+            try { rec.abort ? rec.abort() : rec.stop(); } catch (e) {}
+          }
+          state.isRecording = false;
+          state.liveText = '';
+          updateRecordUI();
+          return;
+        }
+
+        if (state.recognition) {
+          // Wait briefly for Chrome's final speech result so no trailing words are lost
+          state.pendingStop = true;
+          elRecordHint.textContent = '正在完成识别…';
+          const rec = state.recognition;
+          try { rec.stop(); } catch (e) {}
+          finalizeTimer = setTimeout(() => {
+            if (!state.pendingStop) return;
+            const finalCaptured = state.liveText.trim();
+            state.pendingStop = false;
+            state.recognition = null;
+            state.isRecording = false;
+            state.liveText = '';
+            updateRecordUI();
+            if (finalCaptured) {
+              handleUserUtterance(finalCaptured);
+            } else {
+              showToast('没有识别到语音，请靠近麦克风重试');
+            }
+          }, 450);
+          return;
+        }
+
+        const captured = state.liveText.trim();
+        state.isRecording = false;
+        state.liveText = '';
+        updateRecordUI();
+        if (captured) {
+          handleUserUtterance(captured);
+        }
+      }
+
+      function openKeyboardPanel() {
+        state.kbOpen = true;
+        elKbPanel.classList.remove('hidden');
+        elBtnToggleKb.classList.add('border-yellow-400', 'bg-yellow-50');
+        elTextInput.focus();
+      }
+
+      function toggleKeyboardPanel() {
+        state.kbOpen = !state.kbOpen;
+        if (state.kbOpen) {
+          openKeyboardPanel();
+        } else {
+          elKbPanel.classList.add('hidden');
+          elBtnToggleKb.classList.remove('border-yellow-400', 'bg-yellow-50');
+        }
+      }
+
+      // ---------- Render Functions ----------
+      function renderTabs() {
+        elTabs.innerHTML = SCENARIOS.map((s) => {
+          const active = s.id === state.scenarioId;
+          return `<button type="button" data-scenario="${s.id}"
+            class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer border ${
+              active
+                ? 'bg-yellow-400 text-yellow-950 border-yellow-400 shadow-sm'
+                : 'bg-white text-gray-600 border-gray-200 hover:border-yellow-300 hover:bg-yellow-50'
+            }">${escapeHtml(s.name)}</button>`;
+        }).join('');
+
+        elTabs.querySelectorAll('button[data-scenario]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const nextId = btn.getAttribute('data-scenario');
+            if (nextId !== state.scenarioId) {
+              loadScenario(nextId);
+            }
+          });
+        });
+      }
+
+      function renderQuickChips() {
+        const scenario = getCurrentScenario();
+        elQuickChips.innerHTML = `<span class="text-[10px] font-semibold text-yellow-800 whitespace-nowrap shrink-0">中文试说:</span>` +
+          scenario.quickChips.map((chip) => {
+            return `<button type="button" data-chip="${escapeHtml(chip)}"
+              class="px-2.5 py-1 rounded-full bg-yellow-100/80 hover:bg-yellow-200 text-yellow-950 text-[11px] font-medium whitespace-nowrap transition cursor-pointer border border-yellow-200">${escapeHtml(chip)}</button>`;
+          }).join('');
+
+        elQuickChips.querySelectorAll('button[data-chip]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            handleUserUtterance(btn.getAttribute('data-chip'));
+          });
+        });
+      }
+
+      function renderMessages() {
+        const scenario = getCurrentScenario();
+        const html = state.messages.map((m) => {
+          if (m.role === 'loading') {
+            return `<div class="flex items-center gap-2.5 msg-enter">
+              <div class="w-8 h-8 rounded-full bg-yellow-100 border border-yellow-200 flex items-center justify-center text-xs font-bold text-yellow-900 shrink-0">AI</div>
+              <div class="px-4 py-3 rounded-2xl rounded-tl-md bg-white border border-yellow-200/80 shadow-sm flex items-center gap-2">
+                <div class="flex items-center gap-1"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
+                <span class="text-xs text-gray-500">${escapeHtml(m.label || '思考中…')}</span>
+              </div>
+            </div>`;
+          }
+
+          if (m.role === 'ai') {
+            return `<div class="flex items-start gap-2.5 max-w-[90%] msg-enter">
+              <div class="w-8 h-8 rounded-full bg-yellow-400 text-yellow-950 flex items-center justify-center text-xs font-extrabold shrink-0 shadow-sm">${escapeHtml(scenario.partner.charAt(0))}</div>
+              <div class="bg-white border border-yellow-200/80 rounded-2xl rounded-tl-md px-4 py-3 shadow-sm">
+                <div class="flex items-center justify-between gap-3 mb-1">
+                  <span class="text-[11px] font-bold text-yellow-800">${escapeHtml(scenario.partner)}</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-speak="${escapeHtml(m.en)}" class="p-1 rounded-full hover:bg-yellow-100 text-yellow-700 cursor-pointer" title="播放发音">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                      </svg>
+                    </button>
+                    <button type="button" data-toggle-zh="${m.id}" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-yellow-50 hover:bg-yellow-100 text-yellow-900 border border-yellow-200 cursor-pointer">${m.showZh ? '隐藏中文' : '看中文'}</button>
+                  </div>
+                </div>
+                <p class="text-[15px] leading-relaxed text-gray-900 font-medium">${renderClickableEnglish(m.en)}</p>
+                ${m.showZh ? `<p class="text-xs text-gray-500 mt-1.5 pt-1.5 border-t border-yellow-100">${escapeHtml(m.zh)}</p>` : ''}
+              </div>
+            </div>`;
+          }
+
+          if (m.role === 'user-en') {
+            return `<div class="flex flex-col items-end msg-enter">
+              <div class="max-w-[88%] bg-yellow-400 text-yellow-950 rounded-2xl rounded-tr-md px-4 py-2.5 shadow-sm">
+                <p class="text-[15px] leading-relaxed font-semibold">${escapeHtml(m.en)}</p>
+              </div>
+              ${m.tip ? `<div class="max-w-[88%] mt-1.5 px-3 py-2 rounded-xl bg-white border border-yellow-200 text-xs text-gray-700 shadow-sm">
+                <span class="font-bold text-yellow-800">更地道表达：</span>${escapeHtml(m.tip.better)}
+                <span class="block text-[11px] text-gray-500 mt-0.5">${escapeHtml(m.tip.reason)}</span>
+              </div>` : ''}
+            </div>`;
+          }
+
+          if (m.role === 'user-zh') {
+            return `<div class="flex justify-end msg-enter">
+              <div class="max-w-[86%] bg-white border border-yellow-300 text-gray-800 rounded-2xl rounded-tr-md px-3.5 py-2 shadow-sm">
+                <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-yellow-100 text-yellow-900 mr-1.5 align-middle">我说的中文</span>
+                <span class="text-sm font-medium align-middle">${escapeHtml(m.zh)}</span>
+              </div>
+            </div>`;
+          }
+
+          if (m.role === 'translation') {
+            const saved = isSaved(m.en);
+            return `<div class="msg-enter bg-gradient-to-br from-yellow-50 to-white border-2 border-yellow-300 rounded-2xl p-3.5 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-yellow-400 text-yellow-950 text-[11px] font-bold">译</span>
+                  <span class="text-xs font-extrabold text-yellow-900">地道英语帮译</span>
+                  <span class="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-yellow-200/70 text-yellow-900">${escapeHtml(m.source)}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-copy="${escapeHtml(m.en)}" class="p-1.5 rounded-lg hover:bg-yellow-200/60 text-yellow-900 cursor-pointer" title="复制">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                  </button>
+                  <button type="button" data-save="${m.id}" class="p-1.5 rounded-lg hover:bg-yellow-200/60 cursor-pointer" title="${saved ? '取消收藏' : '收藏到生词本'}">
+                    <svg class="w-4 h-4 ${saved ? 'text-yellow-500 fill-yellow-400' : 'text-yellow-800'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-start justify-between gap-2 bg-white rounded-xl border border-yellow-200/90 px-3 py-2.5">
+                <p class="text-[16px] font-bold text-gray-900 leading-snug">${renderClickableEnglish(m.en)}</p>
+                <button type="button" data-speak="${escapeHtml(m.en)}" class="shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-yellow-400 hover:bg-yellow-500 text-yellow-950 text-xs font-bold transition cursor-pointer shadow-sm">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  <span>听发音</span>
+                </button>
+              </div>
+
+              ${(m.casual && m.casual !== m.en) || (m.polite && m.polite !== m.en) ? `
+                <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+                  ${m.casual && m.casual !== m.en ? `<div class="px-2.5 py-1.5 rounded-lg bg-yellow-100/55 text-gray-700"><span class="font-bold text-yellow-900">更随口：</span>${escapeHtml(m.casual)}</div>` : ''}
+                  ${m.polite && m.polite !== m.en ? `<div class="px-2.5 py-1.5 rounded-lg bg-yellow-100/55 text-gray-700"><span class="font-bold text-yellow-900">更礼貌：</span>${escapeHtml(m.polite)}</div>` : ''}
+                </div>
+              ` : ''}
+
+              ${m.note ? `<p class="text-[11px] text-yellow-900/80 mt-2 leading-relaxed">💡 ${escapeHtml(m.note)}</p>` : ''}
+            </div>`;
+          }
+
+          return '';
+        }).join('');
+
+        elFeed.innerHTML = html;
+
+        // Bind dynamic buttons
+        elFeed.querySelectorAll('button[data-speak]').forEach((btn) => {
+          btn.addEventListener('click', () => speakText(btn.getAttribute('data-speak'), 'en-US'));
+        });
+        elFeed.querySelectorAll('button[data-toggle-zh]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-toggle-zh');
+            const target = state.messages.find((item) => item.id === id);
+            if (target) {
+              target.showZh = !target.showZh;
+              renderMessages();
+            }
+          });
+        });
+        elFeed.querySelectorAll('button[data-copy]').forEach((btn) => {
+          btn.addEventListener('click', () => copyToClipboard(btn.getAttribute('data-copy')));
+        });
+        elFeed.querySelectorAll('button[data-save]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-save');
+            const target = state.messages.find((item) => item.id === id);
+            if (target) toggleSavePhrase(target);
+          });
+        });
+        elFeed.querySelectorAll('.dict-word').forEach((wordEl) => {
+          wordEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openDictLookup(wordEl.getAttribute('data-dict-word'), wordEl);
+          });
+          wordEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openDictLookup(wordEl.getAttribute('data-dict-word'), wordEl);
+            }
+          });
+        });
+
+        // Scroll smoothly to bottom
+        requestAnimationFrame(() => {
+          elFeed.scrollTop = elFeed.scrollHeight;
+        });
+      }
+
+      function renderSavedList() {
+        if (state.savedPhrases.length === 0) {
+          elSavedList.innerHTML = `<div class="text-center py-10 px-4">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-yellow-100 flex items-center justify-center mb-3">
+              <svg class="w-6 h-6 text-yellow-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <p class="text-sm font-semibold text-gray-700">生词本还是空的</p>
+            <p class="text-xs text-gray-500 mt-1">说中文获得地道英语帮译后，点击星星即可收藏。</p>
+          </div>`;
+          return;
+        }
+
+        elSavedList.innerHTML = state.savedPhrases.map((item, index) => {
+          return `<div class="bg-white border border-yellow-200 rounded-2xl p-3 shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-sm font-bold text-gray-900 leading-snug">${escapeHtml(item.en)}</p>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-saved-speak="${escapeHtml(item.en)}" class="p-1.5 rounded-full bg-yellow-100 hover:bg-yellow-200 text-yellow-900 cursor-pointer" title="朗读">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                </button>
+                <button type="button" data-saved-del="${index}" class="p-1.5 rounded-full hover:bg-red-50 text-gray-400 hover:text-red-500 cursor-pointer" title="删除">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+              </div>
+            </div>
+            ${item.zh ? `<p class="text-xs text-gray-500 mt-1">${escapeHtml(item.zh)}</p>` : ''}
+            ${item.note ? `<p class="text-[11px] text-yellow-800/80 mt-1">💡 ${escapeHtml(item.note)}</p>` : ''}
+          </div>`;
+        }).join('');
+
+        elSavedList.querySelectorAll('button[data-saved-speak]').forEach((btn) => {
+          btn.addEventListener('click', () => speakText(btn.getAttribute('data-saved-speak'), 'en-US'));
+        });
+        elSavedList.querySelectorAll('button[data-saved-del]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-saved-del'));
+            state.savedPhrases.splice(idx, 1);
+            persistSavedPhrases();
+            renderSavedList();
+            renderMessages();
+          });
+        });
+      }
+
+      function loadScenario(id) {
+        state.scenarioId = id;
+        state.replyCounter = 0;
+        const scenario = getCurrentScenario();
+        state.messages = [
+          {
+            id: 'open_' + Date.now(),
+            role: 'ai',
+            en: scenario.openingEn,
+            zh: scenario.openingZh,
+            showZh: true
+          }
+        ];
+        renderTabs();
+        renderQuickChips();
+        renderMessages();
+      }
+
+      function updateLangModeUI() {
+        if (state.langMode === 'zh') {
+          elLangModeLabel.textContent = '当前: 中文帮译';
+          elBtnLangMode.classList.add('bg-yellow-400', 'border-yellow-500');
+          elBtnLangMode.classList.remove('bg-yellow-50/80', 'border-yellow-200');
+        } else {
+          elLangModeLabel.textContent = '当前: 英语';
+          elBtnLangMode.classList.remove('bg-yellow-400', 'border-yellow-500');
+          elBtnLangMode.classList.add('bg-yellow-50/80', 'border-yellow-200');
+        }
+      }
+
+      function updateTtsUI() {
+        if (state.autoTTS) {
+          elIconTtsOn.classList.remove('hidden');
+          elIconTtsOff.classList.add('hidden');
+          elLabelTts.textContent = '朗读开';
+          elBtnAutoTts.classList.add('bg-yellow-50', 'text-yellow-900', 'border-yellow-300');
+          elBtnAutoTts.classList.remove('bg-white', 'text-gray-500', 'border-gray-200');
+        } else {
+          elIconTtsOn.classList.add('hidden');
+          elIconTtsOff.classList.remove('hidden');
+          elLabelTts.textContent = '已静音';
+          elBtnAutoTts.classList.remove('bg-yellow-50', 'text-yellow-900', 'border-yellow-300');
+          elBtnAutoTts.classList.add('bg-white', 'text-gray-500', 'border-gray-200');
+        }
+      }
+
+      // ---------- Event Listeners ----------
+      // Press-and-hold to record, release to stop (works for both mouse & touch)
+      elBtnRecord.addEventListener('pointerdown', (e) => {
+        if (e.button && e.button !== 0) return;
+        e.preventDefault();
+        state.isPointerHeld = true;
+        try { elBtnRecord.setPointerCapture(e.pointerId); } catch (err) {}
+        startRecording();
+      });
+
+      function finishHoldRecording(e) {
+        if (!state.isPointerHeld && !state.isRecording) return;
+        if (e) e.preventDefault();
+        state.isPointerHeld = false;
+        try {
+          if (e && e.pointerId !== undefined && elBtnRecord.hasPointerCapture(e.pointerId)) {
+            elBtnRecord.releasePointerCapture(e.pointerId);
+          }
+        } catch (err) {}
+        if (state.isRecording) {
+          stopRecording(false);
+        }
+      }
+
+      elBtnRecord.addEventListener('pointerup', finishHoldRecording);
+      elBtnRecord.addEventListener('pointercancel', finishHoldRecording);
+      elBtnRecord.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      // Dictionary popover events (click outside to dismiss)
+      elDictBackdrop.addEventListener('click', (e) => {
+        if (e.target === elDictBackdrop) {
+          closeDictPopover();
+        }
+      });
+      elBtnDictClose.addEventListener('click', closeDictPopover);
+      elBtnCloseDiag.addEventListener('click', () => {
+        elMicDiagBanner.classList.add('hidden');
+      });
+      elBtnDictSpeak.addEventListener('click', () => {
+        const w = elDictWordTitle.textContent.trim();
+        if (w) speakText(w, 'en-US');
+      });
+      elBtnDictSave.addEventListener('click', () => {
+        if (!state.currentDictEntry) return;
+        toggleSavePhrase({
+          en: state.currentDictEntry.word,
+          zh: state.currentDictEntry.summaryZh || '',
+          note: (state.currentDictEntry.meanings[0] && state.currentDictEntry.meanings[0].examples[0])
+            ? state.currentDictEntry.meanings[0].examples[0].en
+            : ''
+        });
+        updateDictStarUI(state.currentDictEntry.word);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !elDictBackdrop.classList.contains('hidden')) {
+          closeDictPopover();
+        }
+      });
+
+      elBtnCancelRec.addEventListener('click', () => {
+        stopRecording(true);
+        showToast('已取消本次录音');
+      });
+
+      elBtnLangMode.addEventListener('click', () => {
+        state.langMode = state.langMode === 'en' ? 'zh' : 'en';
+        updateLangModeUI();
+        showToast(state.langMode === 'zh' ? '已切换为中文帮译：直接说中文即可' : '已切换为英语对话模式');
+      });
+
+      elBtnToggleKb.addEventListener('click', toggleKeyboardPanel);
+
+      elTextForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = elTextInput.value.trim();
+        if (!val) return;
+        elTextInput.value = '';
+        handleUserUtterance(val);
+      });
+
+      elBtnAutoTts.addEventListener('click', () => {
+        state.autoTTS = !state.autoTTS;
+        updateTtsUI();
+        if (!state.autoTTS && 'speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        showToast(state.autoTTS ? '已开启自动发音朗读' : '已关闭自动发音朗读');
+      });
+
+      elBtnOpenSaved.addEventListener('click', () => {
+        renderSavedList();
+        elSavedModal.classList.remove('hidden');
+      });
+
+      elBtnCloseSaved.addEventListener('click', () => {
+        elSavedModal.classList.add('hidden');
+      });
+
+      elSavedModal.addEventListener('click', (e) => {
+        if (e.target === elSavedModal) {
+          elSavedModal.classList.add('hidden');
+        }
+      });
+
+      elBtnClearChat.addEventListener('click', () => {
+        elSavedModal.classList.add('hidden');
+        loadScenario(state.scenarioId);
+        showToast('已开启新对话');
+      });
+
+      // ---------- Init ----------
+      elSavedCount.textContent = String(state.savedPhrases.length);
+      updateLangModeUI();
+      updateTtsUI();
+      loadScenario('casual');
+    })();
+  </script>
+</body>
+</html>
