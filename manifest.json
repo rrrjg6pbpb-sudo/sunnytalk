@@ -1,7 +1,7 @@
 {
   "name": "SunnyTalk 阳光口语",
   "short_name": "SunnyTalk",
-  "description": "日常英语口语练习助手，长按录音、中文帮译、美式口语纠错、点击查词典",
+  "description": "日常英语口语练习助手，长按录音、中文帮译、美式口语纠错、智能上下文接话、点击查词典",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#FFFDF5",

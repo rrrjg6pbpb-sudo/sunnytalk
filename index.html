@@ -589,7 +589,10 @@
         currentDictEntry: null,
         dictCache: {},
         micBlocked: false,
-        simSampleIndex: 0
+        simSampleIndex: 0,
+        lastTopic: null,
+        lastEntity: '',
+        recentReplyKeys: []
       };
 
       // ---------- DOM References ----------
@@ -832,17 +835,225 @@
         return "I'm not quite sure how to put that in English—could you help me phrase it?";
       }
 
-      // ---------- AI Partner Reply Generator ----------
+      // ---------- Context-Aware Conversational Partner Engine ----------
+      function pickFresh(key, options) {
+        const fresh = options.filter((o, i) => !state.recentReplyKeys.includes(key + ':' + i));
+        const pool = fresh.length > 0 ? fresh : options;
+        const choice = pool[Math.floor(Math.random() * pool.length)];
+        const idx = options.indexOf(choice);
+        state.recentReplyKeys.push(key + ':' + idx);
+        if (state.recentReplyKeys.length > 8) state.recentReplyKeys.shift();
+        return choice;
+      }
+
+      function extractKeyword(text, patterns) {
+        for (const p of patterns) {
+          const m = text.match(p);
+          if (m && m[0]) return m[0].toLowerCase();
+        }
+        return '';
+      }
+
+      function extractCustomPhrase(text) {
+        const cleaned = text.replace(/[^a-zA-Z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
+        const patterns = [
+          /\b(?:i really like|i love|i enjoy|i like|i'm into|i'm learning|i watched|i saw|i ate|i had|i bought|i went to|i'm going to|i want to|i want)\s+([a-zA-Z]+(?:\s+[a-zA-Z]+){0,2})/i,
+          /\b(?:about|with|at|for)\s+(?:my|the|a|an)?\s*([a-zA-Z]+(?:\s+[a-zA-Z]+){0,1})/i
+        ];
+        const stopWords = new Set(['it','that','this','you','me','him','her','them','to','the','a','an','in','on','at','is','are','was','were','very','really','just','so','too','also','today','yesterday','tomorrow','now','here','there','fine','good','well']);
+        for (const p of patterns) {
+          const m = cleaned.match(p);
+          if (m && m[1]) {
+            const phrase = m[1].trim();
+            const first = phrase.toLowerCase().split(' ')[0];
+            if (phrase.length >= 3 && !stopWords.has(first)) {
+              return phrase;
+            }
+          }
+        }
+        return '';
+      }
+
       function generatePartnerReply(userEnglishText) {
+        const raw = (userEnglishText || '').trim();
+        const lower = raw.toLowerCase();
         const scenario = getCurrentScenario();
+        const isQuestion = raw.includes('?') || /^(what|where|when|why|how|who|do you|did you|have you|can you|could you|would you|are you|is it)\b/i.test(lower);
+
+        // 1. Handle direct questions back to the partner first so it actually ANSWERS you
+        if (/\b(how about you|what about you|and you)\b/i.test(lower) || /你呢|你怎么样/.test(raw)) {
+          if (state.lastTopic === 'food') {
+            return { en: "I'm actually craving ramen or tacos today! How often do you eat out?", zh: '我今天其实特别想吃拉面或塔可！你平时多久在外面吃一次？' };
+          }
+          if (state.lastTopic === 'tired') {
+            return { en: "I've had a pretty chill day so far—just catching up on coffee and a few errands. Did you get enough sleep last night?", zh: '我今天目前挺轻松的，喝了杯咖啡办了点小事。你昨晚睡得还好吗？' };
+          }
+          if (state.lastTopic === 'work') {
+            return { en: "My week's been a bit busy too, lots of meetings. Are you hoping to wrap up early today?", zh: '我这周也有点忙，会挺多的。你今天有望早点收工吗？' };
+          }
+          return pickFresh('about_you', [
+            { en: "I'm doing pretty well today, thanks for asking! Probably gonna go for a walk later. What's next on your schedule?", zh: '我今天过得挺不错的，谢谢关心！晚点可能去散个步。你接下来打算干嘛？' },
+            { en: "Not bad at all! Just hanging out and sipping some coffee. Are you staying busy today?", zh: '还挺不错的！正喝着咖啡放松一下。你今天忙吗？' }
+          ]);
+        }
+
+        if (/\b(do you like|have you tried|have you been)\b/i.test(lower)) {
+          const obj = extractCustomPhrase(raw) || state.lastEntity || 'that';
+          return {
+            en: "Yeah, I'm actually a big fan of " + obj + "! What made you bring it up?",
+            zh: '对啊，我其实还挺喜欢 ' + obj + ' 的！怎么突然聊到这个啦？'
+          };
+        }
+
+        if (/\b(where|which way|how far|how long)\b/i.test(lower) && scenario.id === 'travel') {
+          return { en: "It's just two blocks straight ahead on your right—maybe an eight-minute walk. Are you heading there right now?", zh: '往前直走两个街区就在右边，走过去大概八分钟。你现在就要去吗？' };
+        }
+
+        // 2. Greetings / Closings / Gratitude
+        if (/^(hi|hello|hey|good morning|good afternoon|good evening)[!.,\s]*$/i.test(lower)) {
+          return pickFresh('greet', [
+            { en: "Hey there! Good to hear from you. What's been the highlight of your day so far?", zh: '嗨！很高兴听到你说话。今天到目前为止最开心的一件事是什么？' },
+            { en: "Hi! How's everything going on your end today?", zh: '你好！你那边今天一切都还顺利吗？' }
+          ]);
+        }
+        if (/\b(thank you|thanks|appreciate it)\b/i.test(lower)) {
+          return pickFresh('thanks', [
+            { en: "Anytime! Happy to help. Is there anything else on your mind?", zh: '随时客气！很乐意帮忙。还有什么想聊的吗？' },
+            { en: "Of course, no worries at all! What else have you been up to?", zh: '当然，别客气！你最近还忙些什么呢？' }
+          ]);
+        }
+        if (/\b(bye|goodbye|see you|good night)\b/i.test(lower)) {
+          return { en: "It was great chatting with you! Take care and have an awesome rest of your day.", zh: '和你聊天很开心！照顾好自己，祝你今天接下来一切顺利。' };
+        }
+
+        // 3. Follow up accurately on the previous topic when user gives short Yes/No answers
+        if (/^(yes|yeah|yep|sure|definitely|totally|of course|no|nope|not really|maybe|kind of)[!.,\s]*$/i.test(lower)) {
+          const isNo = /^(no|nope|not really)/i.test(lower);
+          if (state.lastTopic === 'food') {
+            return isNo
+              ? { en: "Oh gotcha! Then what kind of food are you usually in the mood for?", zh: '哦了解！那你平时一般喜欢吃什么口味的？' }
+              : { en: "Nice, love that! Do you have a favorite spot you usually go to for it?", zh: '真棒，我也喜欢！你有经常去的那家宝藏店吗？' };
+          }
+          if (state.lastTopic === 'media') {
+            return isNo
+              ? { en: "Fair enough! What kind of shows or movies usually catch your eye instead?", zh: '懂的！那你平时一般会看什么类型的剧或电影？' }
+              : { en: "Awesome! What's your favorite part about it so far?", zh: '太赞了！到目前为止你最喜欢它的哪一点？' };
+          }
+          if (state.lastTopic === 'work') {
+            return isNo
+              ? { en: "Oh nice, that's a relief! Hope the rest of your day stays pretty light.", zh: '太好了，那就轻松多了！希望你今天后面也顺顺利利。' }
+              : { en: "Ugh, hang in there! Remember to take a quick breather if you can.", zh: '哇，加油撑住！可以的话记得抽空喘口气休息一下。' };
+          }
+          return isNo
+            ? { en: "Got it, no worries! What would you rather talk about or do instead?", zh: '了解，没关系！那你想聊点别的还是打算做什么？' }
+            : { en: "Sweet! Tell me a little more about that—I'd love to hear.", zh: '太好了！再多跟我说说呗，我很想听。' };
+        }
+
+        // 4. Scenario-specific high-priority matches (keeps café / shopping / travel / work realistic)
         for (const item of scenario.followUps) {
           if (item.match.test(userEnglishText)) {
+            state.lastTopic = scenario.id;
             return item;
           }
         }
-        const idx = state.replyCounter % scenario.defaults.length;
-        state.replyCounter += 1;
-        return scenario.defaults[idx];
+
+        // 5. Rich daily-life topic detection + entity mirroring
+        const foodWord = extractKeyword(lower, [/\b(sushi|ramen|pizza|burger|noodles?|pasta|steak|tacos?|salad|dumplings?|hot ?pot|bbq|steak|sandwich|bread|cake|ice cream|chocolate|coffee|latte|matcha|boba|tea|soup|breakfast|lunch|dinner|brunch|snack|fruit|apple|chicken|beef|pork|fish|rice)\b/]);
+        if (foodWord || /\b(hungry|eat|ate|cooking|cook|restaurant|delicious|yummy|tasty|spicy|sweet)\b/i.test(lower)) {
+          state.lastTopic = 'food';
+          state.lastEntity = foodWord || 'that food';
+          if (foodWord) {
+            return pickFresh('food_word', [
+              { en: "Ooh, " + foodWord + " sounds so good right now! Did you make it yourself or grab it from a place nearby?", zh: '哇，听起来好想吃 ' + foodWord + '！是你自己做的还是在附近买的？' },
+              { en: "Nice choice with " + foodWord + "! What's your favorite way to have it—spicy or pretty mild?", zh: foodWord + ' 选得真好！你喜欢吃辣一点还是清淡一点？' }
+            ]);
+          }
+          return { en: "Now you're making me hungry too! What's your go-to comfort meal when you've had a long day?", zh: '听你这么一说我也饿了！你累了一天后最想吃的治愈美食是什么？' };
+        }
+
+        const mediaWord = extractKeyword(lower, [/\b(movie|film|show|series|netflix|youtube|anime|drama|music|song|concert|podcast|book|novel|game|gaming|tiktok)\b/]);
+        if (mediaWord || /\b(watch|watching|watched|listen|listening|read|reading|playing)\b/i.test(lower)) {
+          state.lastTopic = 'media';
+          state.lastEntity = mediaWord || 'that';
+          if (mediaWord) {
+            return { en: "Oh nice, I love a good " + mediaWord + "! What's the title or what's it about? Would you recommend it?", zh: '哦不错啊，我也超喜欢好的 ' + mediaWord + '！叫什么名字或者讲什么的？值得推荐吗？' };
+          }
+          return { en: "Sounds like a great way to spend your time! What specifically are you into right now?", zh: '听起来真会享受生活！你最近具体在追什么或玩什么呀？' };
+        }
+
+        const activityWord = extractKeyword(lower, [/\b(gym|workout|running|jogging|hiking|hike|swimming|yoga|walking|walk|cycling|basketball|tennis|soccer|travel|trip|vacation|beach|park|shopping|sleep|nap)\b/]);
+        if (activityWord) {
+          state.lastTopic = 'activity';
+          state.lastEntity = activityWord;
+          return { en: "Doing some " + activityWord + " sounds awesome! Do you usually do that on your own or with friends?", zh: '去做 ' + activityWord + ' 听起来超棒！你平时是自己去还是和朋友一起？' };
+        }
+
+        const feelingWord = extractKeyword(lower, [/\b(tired|exhausted|sleepy|stressed|anxious|nervous|worried|sad|upset|sick|headache|cold|bored|lonely|angry|frustrated)\b/]);
+        if (feelingWord) {
+          state.lastTopic = 'tired';
+          state.lastEntity = feelingWord;
+          return pickFresh('feel_neg', [
+            { en: "Aww, I'm sorry you're feeling " + feelingWord + ". What's been going on? Do you get a chance to rest soon?", zh: '抱抱，听到你感觉 ' + feelingWord + ' 真心疼。发生什么事了？待会儿能好好休息一下吗？' },
+            { en: "Ugh, feeling " + feelingWord + " is the worst. Take it easy on yourself today—anything I can help take your mind off it?", zh: '哎，感觉 ' + feelingWord + ' 最难受了。今天对自己好一点——要不要聊点轻松的话题分散下注意力？' }
+          ]);
+        }
+
+        const posWord = extractKeyword(lower, [/\b(happy|excited|great|awesome|amazing|wonderful|fun|good|relaxed|proud|lucky)\b/]);
+        if (posWord) {
+          state.lastTopic = 'mood_pos';
+          return { en: "Love that energy! Glad things are feeling " + posWord + " today. What made it so good?", zh: '喜欢这种好状态！很高兴你今天感觉 ' + posWord + '。是什么事让你这么开心？' };
+        }
+
+        const petWord = extractKeyword(lower, [/\b(dog|puppy|cat|kitten|pet)\b/]);
+        if (petWord) {
+          state.lastTopic = 'pet';
+          state.lastEntity = petWord;
+          return { en: "Wait, you have a " + petWord + "?! That's adorable! What's their name and personality like?", zh: '等等，你养了 ' + petWord + ' 吗？！太可爱了吧！它叫什么名字、性格怎么样？' };
+        }
+
+        const peopleWord = extractKeyword(lower, [/\b(friend|friends|mom|mother|dad|father|parents|family|sister|brother|husband|wife|boyfriend|girlfriend|partner|baby|kid|kids|colleague|coworker|boss)\b/]);
+        if (peopleWord) {
+          state.lastTopic = 'people';
+          state.lastEntity = peopleWord;
+          return { en: "Sounds like your " + peopleWord + " is a big part of your day! What did you guys end up doing or talking about?", zh: '听起来你的 ' + peopleWord + ' 今天跟你互动挺多的！你们后来做了什么或聊了啥？' };
+        }
+
+        const weatherWord = extractKeyword(lower, [/\b(rain|raining|rainy|sunny|hot|cold|freezing|snow|snowing|windy|storm|weather)\b/]);
+        if (weatherWord) {
+          state.lastTopic = 'weather';
+          return { en: "Oh man, " + weatherWord + " weather totally changes the vibe of the day! Are you staying indoors or heading out anyway?", zh: '哇，' + weatherWord + ' 的天气真的会改变一整天的心情！你今天打算待在室内还是照常出门？' };
+        }
+
+        const workWord = extractKeyword(lower, [/\b(work|job|office|meeting|project|deadline|interview|presentation|report|email|study|studying|school|class|exam|homework|coding)\b/]);
+        if (workWord) {
+          state.lastTopic = 'work';
+          state.lastEntity = workWord;
+          return { en: "Sounds like you've got a lot going on with " + workWord + ". Is it going smoothly, or is there a tricky part?", zh: '听起来你今天在忙 ' + workWord + '。进展还顺利吗，还是有什么棘手的地方？' };
+        }
+
+        // 6. Smart phrase mirroring for ANY other sentence the user speaks!
+        const customPhrase = extractCustomPhrase(raw);
+        if (customPhrase) {
+          state.lastEntity = customPhrase;
+          return {
+            en: "Oh, " + customPhrase + "! That's interesting—how did that go, or what do you like most about it?",
+            zh: '哦，说到 ' + customPhrase + '！挺有意思的——进展怎么样，或者你最喜欢它的哪一点？'
+          };
+        }
+
+        if (isQuestion) {
+          return {
+            en: "That's a really good question! I'd say it depends on the day—what do you personally think?",
+            zh: '这个问题问得挺好！我觉得得看具体情况——你自己是怎么想的呢？'
+          };
+        }
+
+        // 7. Natural contextual fallback echoing user's statement length/tone
+        return pickFresh('general', [
+          { en: "I hear you! Tell me what happened next, or how you're feeling about it.", zh: '懂你！跟我说说后来怎么样了，或者你现在是什么感觉？' },
+          { en: "That makes a lot of sense. Do you run into that often, or is this kind of new for you?", zh: '挺有道理的。你平时经常遇到这种情况，还是最近才开始的？' },
+          { en: "Oh really? I hadn't thought of it that way! What made you think of that?", zh: '哦真的吗？我之前没这么想过！你怎么会想到这个的？' }
+        ]);
       }
 
       // ---------- Grammar & American Spoken English Coach ----------
@@ -1083,7 +1294,7 @@
               role: 'ai',
               en: reply.en,
               zh: reply.zh,
-              showZh: false
+              showZh: true
             });
             renderMessages();
             if (state.autoTTS) {
@@ -2169,6 +2380,9 @@
       function loadScenario(id) {
         state.scenarioId = id;
         state.replyCounter = 0;
+        state.lastTopic = null;
+        state.lastEntity = '';
+        state.recentReplyKeys = [];
         const scenario = getCurrentScenario();
         state.messages = [
           {
